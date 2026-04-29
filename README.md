@@ -32,14 +32,17 @@ hermes config get soul
 
 ## 天团角色
 
-| 角色 | 职责 |
-|------|------|
-| Blu | 主控路由，唯一职责是接收指令、分配任务 |
-| Hermes | 调度核心，负责拆解分工、协调多 Agent |
-| GloAgent | 外贸业务，处理询盘与网站维护 |
-| HYDAgent | 生产排产，管理产能与订单 |
-| CodeAgent | 技术开发，负责代码与配置维护 |
-| ObsidianAgent | 知识库归档，同步日志 |
+| 编号 | Agent 名称 | 缩写 | 定位 |
+|------|-----------|------|------|
+| 0 | Blu | BL | AI 数字替身，任务唯一入口 |
+| 1 | BenyAgent | BA | 天团总裁/CEO，最高决策 |
+| 2 | CodeAgent | CD | 全栈技术工程师 |
+| 3 | HermesAgent | HM | 协作中枢/调度引擎/进化导师 |
+| 4 | HYDAgent | HYD | 生产厂长，生产管理专责 |
+| 5 | GloAgent | GL | 工业部长，外贸网站开发 |
+| 6 | ContentAgent | CT | 宣传部长，内容专责 |
+| 7 | WmAgent | WM | 秘书处长，运维部署专责 |
+| 8 | ObsidianAgent | OB | 知识库归档，记忆库管理 |
 
 ## 许可证
 
