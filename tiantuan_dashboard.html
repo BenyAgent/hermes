@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>天团记忆中枢 v2.1</title>
+<title>天团记忆中枢 v3.0</title>
 <style>
 :root {
   --bg: #0a0a0f;
@@ -19,14 +19,7 @@
   --success: #2ecc71;
   --gradient: linear-gradient(135deg, #7c5cfc 0%, #4ecdc4 100%);
 }
-
 * { margin:0; padding:0; box-sizing:border-box; }
-
-@font-face {
-  font-family: 'Display';
-  src: local('Georgia'), local('Times New Roman');
-}
-
 body {
   background: var(--bg);
   color: var(--text);
@@ -34,608 +27,346 @@ body {
   min-height: 100vh;
   overflow-x: hidden;
 }
-
 body::before {
   content: '';
-  position: fixed;
-  inset: 0;
-  background: 
+  position: fixed; inset: 0;
+  background:
     radial-gradient(ellipse at 20% 20%, rgba(124,92,252,0.08) 0%, transparent 60%),
-    radial-gradient(ellipse at 80% 80%, rgba(78,205,196,0.06) 0%, transparent 60%);
-  pointer-events: none;
-  z-index: 0;
+    radial-gradient(ellipse at 80% 80%, rgba(78,205,196,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 50%, rgba(244,167,66,0.04) 0%, transparent 60%);
+  pointer-events: none; z-index: 0;
 }
-
-.container {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 2rem;
-  position: relative;
-  z-index: 1;
-}
-
-/* Header */
-.header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1.5rem 0 2rem;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 2rem;
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.logo-icon {
-  width: 48px;
-  height: 48px;
-  background: var(--gradient);
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.5rem;
-  color: white;
-  font-weight: 700;
-}
-
-.logo h1 {
-  font-family: 'Display', Georgia, serif;
-  font-size: 1.6rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-}
-
-.logo span {
-  display: block;
-  font-size: 0.7rem;
-  color: var(--text-dim);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.status-badge {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 1rem;
-  background: var(--surface2);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  font-size: 0.8rem;
-}
-
-.status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--success);
-  animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.4; }
-}
-
-/* Grid */
-.grid { display: grid; gap: 1.5rem; }
-.grid-2 { grid-template-columns: repeat(2, 1fr); }
-.grid-3 { grid-template-columns: repeat(3, 1fr); }
-.grid-4 { grid-template-columns: repeat(4, 1fr); }
-.grid-1-2 { grid-template-columns: 1fr 2fr; }
-.grid-2-1 { grid-template-columns: 2fr 1fr; }
-
-@media (max-width: 900px) {
-  .grid-2, .grid-3, .grid-4, .grid-1-2, .grid-2-1 {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* Cards */
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 1.5rem;
-  transition: border-color 0.3s, transform 0.2s;
-}
-
-.card:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
-}
-
-.card-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1rem;
-}
-
-.card-header h3 {
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-dim);
-}
-
-.card-header .icon {
-  font-size: 1.2rem;
-}
-
-/* Health Gauge */
-.gauge-ring {
-  position: relative;
-  width: 120px;
-  height: 120px;
-  margin: 0 auto;
-}
-
-.gauge-ring svg { transform: rotate(-90deg); }
-
-.gauge-value {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.gauge-value .number {
-  font-size: 2rem;
-  font-weight: 700;
-  background: var(--gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.gauge-value .label {
-  font-size: 0.7rem;
-  color: var(--text-dim);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-}
-
-/* Stat Grid */
-.stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
-.stat-item {
-  background: var(--surface2);
-  border-radius: 8px;
-  padding: 1rem;
-  text-align: center;
-}
-
-.stat-value {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--accent2);
-}
-
-.stat-label {
-  font-size: 0.7rem;
-  color: var(--text-dim);
-  margin-top: 0.25rem;
-  text-transform: uppercase;
-}
-
-/* Agent Bar */
-.agent-bar {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-
-.agent-row {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.agent-name {
-  width: 100px;
-  font-size: 0.75rem;
-  color: var(--text-dim);
-  flex-shrink: 0;
-}
-
-.agent-progress {
-  flex: 1;
-  height: 6px;
-  background: var(--surface2);
-  border-radius: 3px;
-  overflow: hidden;
-}
-
-.agent-fill {
-  height: 100%;
-  border-radius: 3px;
-  transition: width 0.6s ease;
-}
-
-.agent-count {
-  width: 30px;
-  text-align: right;
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-
-/* Timeline */
-.timeline { display: flex; flex-direction: column; gap: 0.75rem; max-height: 300px; overflow-y: auto; }
-.timeline-item {
-  display: flex;
-  gap: 0.75rem;
-  padding: 0.75rem;
-  background: var(--surface2);
-  border-radius: 8px;
-  border-left: 3px solid var(--accent);
-}
-
-.timeline-item.severity-high { border-left-color: var(--danger); }
-.timeline-item.severity-medium { border-left-color: var(--warn); }
-
-.timeline-date {
-  font-size: 0.7rem;
-  color: var(--text-dim);
-  white-space: nowrap;
-  padding-top: 2px;
-}
-
-.timeline-content {
-  font-size: 0.8rem;
-  line-height: 1.4;
-}
-
-/* Quality Distribution */
-.quality-bars { display: flex; gap: 0.5rem; align-items: flex-end; height: 100px; }
-.quality-bar {
-  flex: 1;
-  border-radius: 4px 4px 0 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  padding-bottom: 0.5rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  transition: height 0.5s ease;
-}
-
-.quality-bar.s { background: linear-gradient(to top, #7c5cfc, #a78bfa); }
-.quality-bar.a { background: linear-gradient(to top, #4ecdc4, #6ee7de); }
-.quality-bar.b { background: linear-gradient(to top, #f4a742, #f8c471); }
-.quality-bar.c { background: linear-gradient(to top, #e74c5e, #f1948a); }
-.quality-bar.d { background: linear-gradient(to top, #6a6a7a, #8a8a9a); }
-
-/* System Layers */
-.layers { display: flex; flex-direction: column; gap: 0.4rem; }
-.layer-row {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.5rem 0.75rem;
-  background: var(--surface2);
-  border-radius: 6px;
-  font-size: 0.78rem;
-}
-
-.layer-num {
-  width: 24px;
-  height: 24px;
-  background: var(--gradient);
-  border-radius: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: white;
-  flex-shrink: 0;
-}
-
-.layer-status {
-  margin-left: auto;
-  font-size: 0.7rem;
-  padding: 2px 8px;
-  border-radius: 4px;
-}
-
-.layer-status.active {
-  background: rgba(46,204,113,0.15);
-  color: var(--success);
-}
-
-/* Recommendation */
-.rec-list { display: flex; flex-direction: column; gap: 0.5rem; }
-.rec-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.5rem;
-  font-size: 0.78rem;
-  padding: 0.5rem;
-}
-
-.rec-priority {
-  padding: 2px 6px;
-  border-radius: 4px;
-  font-size: 0.65rem;
-  font-weight: 700;
-  flex-shrink: 0;
-}
-
-.rec-priority.high { background: rgba(231,76,94,0.2); color: var(--danger); }
-.rec-priority.medium { background: rgba(244,167,66,0.2); color: var(--warn); }
-
-/* Footer */
-.footer {
-  margin-top: 2rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--border);
-  text-align: center;
-  font-size: 0.7rem;
-  color: var(--text-dim);
-}
-
-.footer code {
-  color: var(--accent2);
-  background: var(--surface2);
-  padding: 2px 6px;
-  border-radius: 3px;
-}
-
-/* Scrollbar */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: var(--surface); }
-::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
-
-/* Animation */
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.card { animation: fadeIn 0.5s ease forwards; }
-.card:nth-child(2) { animation-delay: 0.1s; }
-.card:nth-child(3) { animation-delay: 0.2s; }
-.card:nth-child(4) { animation-delay: 0.3s; }
+.container { max-width:1440px; margin:0 auto; padding:2rem; position:relative; z-index:1; }
+.header { display:flex; align-items:center; justify-content:space-between; padding:1.5rem 0 2rem; border-bottom:1px solid var(--border); margin-bottom:2rem; }
+.logo { display:flex; align-items:center; gap:1rem; }
+.logo-icon { width:48px; height:48px; background:var(--gradient); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.5rem; color:white; font-weight:700; }
+.logo h1 { font-family:Georgia,serif; font-size:1.6rem; font-weight:700; letter-spacing:0.05em; }
+.logo span { display:block; font-size:0.7rem; color:var(--text-dim); letter-spacing:0.1em; text-transform:uppercase; }
+.status-badge { display:flex; align-items:center; gap:0.5rem; padding:0.5rem 1rem; background:var(--surface2); border:1px solid var(--border); border-radius:8px; font-size:0.8rem; }
+.status-dot { width:8px; height:8px; border-radius:50%; background:var(--success); animation:pulse 2s infinite; }
+.status-dot.warn { background:var(--warn); }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+.grid { display:grid; gap:1.5rem; }
+.grid-2 { grid-template-columns:repeat(2,1fr); }
+.grid-3 { grid-template-columns:repeat(3,1fr); }
+@media(max-width:900px){ .grid-2,.grid-3{grid-template-columns:1fr} }
+.card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.5rem; transition:border-color 0.3s,transform 0.2s; }
+.card:hover { border-color:var(--accent); transform:translateY(-2px); }
+.card-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem; }
+.card-header h3 { font-size:0.85rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-dim); }
+.card-header .icon { font-size:1.2rem; }
+.gauge-ring { position:relative; width:120px; height:120px; margin:0 auto; }
+.gauge-ring svg { transform:rotate(-90deg); }
+.gauge-value { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.gauge-value .number { font-size:2rem; font-weight:700; background:var(--gradient); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.gauge-value .label { font-size:0.7rem; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.1em; }
+.stat-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:0.75rem; }
+.stat-item { background:var(--surface2); border-radius:8px; padding:1rem; text-align:center; }
+.stat-value { font-size:1.5rem; font-weight:700; color:var(--accent2); }
+.stat-value.num { font-size:1.8rem; }
+.stat-label { font-size:0.7rem; color:var(--text-dim); margin-top:0.25rem; text-transform:uppercase; }
+.agent-bar { display:flex; flex-direction:column; gap:0.6rem; }
+.agent-row { display:flex; align-items:center; gap:0.75rem; }
+.agent-name { width:100px; font-size:0.75rem; color:var(--text-dim); flex-shrink:0; }
+.agent-progress { flex:1; height:6px; background:var(--surface2); border-radius:3px; overflow:hidden; }
+.agent-fill { height:100%; border-radius:3px; transition:width 0.6s ease; }
+.agent-count { width:30px; text-align:right; font-size:0.8rem; font-weight:600; }
+.timeline { display:flex; flex-direction:column; gap:0.75rem; max-height:340px; overflow-y:auto; }
+.timeline-item { display:flex; gap:0.75rem; padding:0.75rem; background:var(--surface2); border-radius:8px; border-left:3px solid var(--accent); }
+.timeline-item.severity-high { border-left-color:var(--danger); }
+.timeline-item.severity-new { border-left-color:var(--accent2); }
+.timeline-date { font-size:0.7rem; color:var(--text-dim); white-space:nowrap; padding-top:2px; }
+.timeline-content { font-size:0.8rem; line-height:1.4; }
+.quality-bars { display:flex; gap:0.5rem; align-items:flex-end; height:100px; }
+.quality-bar { flex:1; border-radius:4px 4px 0 0; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding-bottom:0.5rem; font-size:0.75rem; font-weight:600; }
+.quality-bar.s { background:linear-gradient(to top,#7c5cfc,#a78bfa); }
+.quality-bar.a { background:linear-gradient(to top,#4ecdc4,#6ee7de); }
+.quality-bar.b { background:linear-gradient(to top,#f4a742,#f8c471); }
+.quality-bar.c { background:linear-gradient(to top,#e74c5e,#f1948a); }
+.quality-bar.d { background:linear-gradient(to top,#6a6a7a,#8a8a9a); }
+.layers { display:flex; flex-direction:column; gap:0.4rem; }
+.layer-row { display:flex; align-items:center; gap:0.75rem; padding:0.5rem 0.75rem; background:var(--surface2); border-radius:6px; font-size:0.78rem; }
+.layer-num { width:24px; height:24px; background:var(--gradient); border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; font-weight:700; color:white; flex-shrink:0; }
+.layer-num.n9 { background:linear-gradient(135deg,#f4a742,#e74c5e); }
+.layer-status { margin-left:auto; font-size:0.7rem; padding:2px 8px; border-radius:4px; }
+.layer-status.active { background:rgba(46,204,113,0.15); color:var(--success); }
+.layer-status.warn { background:rgba(244,167,66,0.15); color:var(--warn); }
+.pipeline-flow { display:flex; flex-direction:column; gap:0.6rem; }
+.pipe-row { display:flex; align-items:center; gap:0.5rem; padding:0.4rem 0.7rem; background:var(--surface2); border-radius:6px; font-size:0.75rem; }
+.pipe-tag { padding:2px 6px; border-radius:4px; font-size:0.65rem; font-weight:700; flex-shrink:0; min-width:28px; text-align:center; }
+.pipe-tag.in { background:rgba(46,204,113,0.2); color:var(--success); }
+.pipe-tag.out { background:rgba(124,92,252,0.2); color:var(--accent); }
+.pipe-tag.wait { background:rgba(244,167,66,0.2); color:var(--warn); }
+.pipe-arrow { color:var(--text-dim); flex-shrink:0; font-size:0.6rem; }
+.pipe-desc { flex:1; }
+.arch-row { display:flex; gap:0.75rem; margin-bottom:0.75rem; }
+.arch-box { flex:1; padding:0.75rem; border-radius:8px; text-align:center; font-size:0.7rem; }
+.arch-box.l1 { background:rgba(78,205,196,0.1); border:1px solid rgba(78,205,196,0.3); }
+.arch-box.l2 { background:rgba(124,92,252,0.1); border:1px solid rgba(124,92,252,0.3); }
+.arch-box.l3 { background:rgba(244,167,66,0.1); border:1px solid rgba(244,167,66,0.3); }
+.arch-box h4 { font-size:0.8rem; margin-bottom:0.25rem; }
+.arch-box .arch-stat { font-size:0.9rem; font-weight:700; margin:0.25rem 0; }
+.arch-box .arch-sys { font-size:0.65rem; color:var(--text-dim); }
+.protocol-badge { display:inline-block; padding:2px 6px; border-radius:3px; font-size:0.6rem; font-weight:700; margin:0 2px; }
+.protocol-badge.first { background:rgba(46,204,113,0.2); color:var(--success); }
+.protocol-badge.second { background:rgba(244,167,66,0.2); color:var(--warn); }
+.protocol-badge.third { background:rgba(231,76,94,0.2); color:var(--danger); }
+.footer { margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--border); text-align:center; font-size:0.7rem; color:var(--text-dim); }
+.footer code { color:var(--accent2); background:var(--surface2); padding:2px 6px; border-radius:3px; }
+::-webkit-scrollbar { width:6px; }
+::-webkit-scrollbar-track { background:var(--surface); }
+::-webkit-scrollbar-thumb { background:var(--border); border-radius:3px; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+.card { animation:fadeIn 0.5s ease forwards; }
+.card:nth-child(2){animation-delay:0.1s} .card:nth-child(3){animation-delay:0.2s} .card:nth-child(4){animation-delay:0.3s}
 </style>
 </head>
 <body>
-
 <div class="container">
-  <!-- Header -->
-  <header class="header">
-    <div class="logo">
-      <div class="logo-icon">天</div>
-      <div>
-        <h1>天团记忆中枢</h1>
-        <span>Tiantuan Memory Command v2.1</span>
-      </div>
-    </div>
-    <div class="status-badge">
-      <div class="status-dot"></div>
-      <span>所有系统正常运行</span>
-    </div>
-  </header>
-
-  <!-- Row 1: Health + Stats + Layers -->
-  <div class="grid grid-3" style="margin-bottom: 1.5rem;">
-    <!-- Health Gauge -->
-    <div class="card" style="text-align:center;">
-      <div class="card-header">
-        <h3>系统健康度</h3>
-        <span class="icon">📊</span>
-      </div>
-      <div class="gauge-ring">
-        <svg width="120" height="120" viewBox="0 0 120 120">
-          <circle cx="60" cy="60" r="52" fill="none" stroke="var(--surface2)" stroke-width="8"/>
-          <circle cx="60" cy="60" r="52" fill="none" stroke="url(#gaugeGrad)" stroke-width="8"
-                  stroke-dasharray="326.7" stroke-dashoffset="98" stroke-linecap="round"/>
-          <defs>
-            <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#7c5cfc"/>
-              <stop offset="100%" stop-color="#4ecdc4"/>
-            </linearGradient>
-          </defs>
-        </svg>
-        <div class="gauge-value">
-          <div class="number">70</div>
-          <div class="label">/ 100</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Key Stats -->
-    <div class="card">
-      <div class="card-header">
-        <h3>核心指标</h3>
-        <span class="icon">📈</span>
-      </div>
-      <div class="stat-grid">
-        <div class="stat-item">
-          <div class="stat-value">159</div>
-          <div class="stat-label">Hindsight 记忆</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-value">7</div>
-          <div class="stat-label">活跃 Agent</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-value">95%</div>
-          <div class="stat-label">记忆归属率</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-value">49.8</div>
-          <div class="stat-label">质量均分</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- System Layers -->
-    <div class="card">
-      <div class="card-header">
-        <h3>记忆体系 (8层)</h3>
-        <span class="icon">🏗️</span>
-      </div>
-      <div class="layers">
-        <div class="layer-row"><span class="layer-num">1</span>CodeBuddy Native Memory<span class="layer-status active">12条</span></div>
-        <div class="layer-row"><span class="layer-num">2</span>Hindsight Cloud<span class="layer-status active">159条</span></div>
-        <div class="layer-row"><span class="layer-num">3</span>Obsidian 地面真相<span class="layer-status active">12504篇</span></div>
-        <div class="layer-row"><span class="layer-num">4</span>Hermes 基础设施<span class="layer-status active">66文件</span></div>
-        <div class="layer-row"><span class="layer-num">5</span>GitHub 版本控制<span class="layer-status active">v2.1</span></div>
-        <div class="layer-row"><span class="layer-num">6</span>执行纪律 Hook<span class="layer-status active">4/4</span></div>
-        <div class="layer-row"><span class="layer-num">7</span>记忆增强引擎<span class="layer-status active">v1.0</span></div>
-        <div class="layer-row"><span class="layer-num">8</span>Agent 领域档案<span class="layer-status active">7/7</span></div>
-      </div>
+<header class="header">
+  <div class="logo">
+    <div class="logo-icon">天</div>
+    <div>
+      <h1>天团记忆中枢</h1>
+      <span>Tiantuan Memory Command v3.0</span>
     </div>
   </div>
+  <div class="status-badge">
+    <div class="status-dot warn"></div>
+    <span>Open Notebook 待启动</span>
+  </div>
+</header>
 
-  <!-- Row 2: Agent Activity + Quality -->
-  <div class="grid grid-2" style="margin-bottom: 1.5rem;">
-    <!-- Agent Activity -->
-    <div class="card">
-      <div class="card-header">
-        <h3>Agent 记忆分布</h3>
-        <span class="icon">👥</span>
-      </div>
-      <div class="agent-bar">
-        <div class="agent-row">
-          <span class="agent-name">HermesAgent</span>
-          <div class="agent-progress"><div class="agent-fill" style="width:100%;background:var(--accent)"></div></div>
-          <span class="agent-count">34</span>
-        </div>
-        <div class="agent-row">
-          <span class="agent-name">BenyAgent</span>
-          <div class="agent-progress"><div class="agent-fill" style="width:35%;background:var(--accent2)"></div></div>
-          <span class="agent-count">12</span>
-        </div>
-        <div class="agent-row">
-          <span class="agent-name">HYDAgent</span>
-          <div class="agent-progress"><div class="agent-fill" style="width:24%;background:var(--warn)"></div></div>
-          <span class="agent-count">8</span>
-        </div>
-        <div class="agent-row">
-          <span class="agent-name">ContentAgent</span>
-          <div class="agent-progress"><div class="agent-fill" style="width:21%;background:var(--danger)"></div></div>
-          <span class="agent-count">7</span>
-        </div>
-        <div class="agent-row">
-          <span class="agent-name">GLOagent</span>
-          <div class="agent-progress"><div class="agent-fill" style="width:12%;background:#a78bfa"></div></div>
-          <span class="agent-count">4</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Quality Distribution -->
-    <div class="card">
-      <div class="card-header">
-        <h3>记忆质量分布</h3>
-        <span class="icon">⭐</span>
-      </div>
-      <div class="quality-bars">
-        <div class="quality-bar s" style="height:0%"><span>0</span></div>
-        <div class="quality-bar a" style="height:0%"><span>0</span></div>
-        <div class="quality-bar b" style="height:36%"><span>9</span></div>
-        <div class="quality-bar c" style="height:100%"><span>25</span></div>
-        <div class="quality-bar d" style="height:28%"><span>7</span></div>
-      </div>
-      <div style="display:flex;justify-content:space-around;margin-top:0.5rem;font-size:0.7rem;color:var(--text-dim)">
-        <span>S (90+)</span><span>A (75+)</span><span>B (60+)</span><span>C (40+)</span><span>D (<40)</span>
-      </div>
+<!-- Row 1: Health + Stats + Layers -->
+<div class="grid grid-3" style="margin-bottom:1.5rem">
+  <div class="card" style="text-align:center">
+    <div class="card-header"><h3>系统健康度</h3><span class="icon">📊</span></div>
+    <div class="gauge-ring">
+      <svg width="120" height="120" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="52" fill="none" stroke="var(--surface2)" stroke-width="8"/>
+        <circle cx="60" cy="60" r="52" fill="none" stroke="url(#g)" stroke-width="8" stroke-dasharray="326.7" stroke-dashoffset="58" stroke-linecap="round"/>
+        <defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#7c5cfc"/><stop offset="100%" stop-color="#4ecdc4"/></linearGradient></defs>
+      </svg>
+      <div class="gauge-value"><div class="number">82</div><div class="label">/ 100</div></div>
     </div>
   </div>
-
-  <!-- Row 3: Timeline + Recommendations -->
-  <div class="grid grid-2">
-    <!-- Recent Activity -->
-    <div class="card">
-      <div class="card-header">
-        <h3>最近决策 & 事件</h3>
-        <span class="icon">⏱️</span>
-      </div>
-      <div class="timeline">
-        <div class="timeline-item">
-          <span class="timeline-date">05-12</span>
-          <span class="timeline-content">G8-G12 质量引擎上线 — Context自动同步 + 冲突检测 + 质量评分</span>
-        </div>
-        <div class="timeline-item severity-medium">
-          <span class="timeline-date">05-12</span>
-          <span class="timeline-content">G1-G7 审计补强 — 95% 记忆归属修复 + Hook测试 + 衰减机制</span>
-        </div>
-        <div class="timeline-item">
-          <span class="timeline-date">05-12</span>
-          <span class="timeline-content">天团 v2.1 执行纪律系统 — 4 Hooks × 6 Rules 自动化强制执行</span>
-        </div>
-        <div class="timeline-item">
-          <span class="timeline-date">05-12</span>
-          <span class="timeline-content">记忆增强 v1.0 — 渐进式注入 + AI压缩 + 自动捕获</span>
-        </div>
-        <div class="timeline-item">
-          <span class="timeline-date">05-09</span>
-          <span class="timeline-content">Beny终审 HYD V1.0 开发准则 — 8条核心决策通过</span>
-        </div>
-        <div class="timeline-item severity-high">
-          <span class="timeline-date">05-07</span>
-          <span class="timeline-content">Hindsight v3.0 博导权限绑定 — HermesAgent 唯一写入</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Recommendations -->
-    <div class="card">
-      <div class="card-header">
-        <h3>行动建议</h3>
-        <span class="icon">🎯</span>
-      </div>
-      <div class="rec-list">
-        <div class="rec-item">
-          <span class="rec-priority high">P0</span>
-          <span>G8 Context 实际写入 — 从 dry-run 切换到正式同步</span>
-        </div>
-        <div class="rec-item">
-          <span class="rec-priority high">P0</span>
-          <span>G11 仪表盘集成 — 连接 Hindsight API 实现实时数据</span>
-        </div>
-        <div class="rec-item">
-          <span class="rec-priority medium">P1</span>
-          <span>记忆质量提升 — 平均分 49.8 → 目标 65+</span>
-        </div>
-        <div class="rec-item">
-          <span class="rec-priority medium">P1</span>
-          <span>G9 冲突确认 — 45处检测中人工审核版本升级误报</span>
-        </div>
-        <div class="rec-item">
-          <span class="rec-priority medium">P1</span>
-          <span>G10 GitHub push — 配置 SSH/Token 自动推送</span>
-        </div>
-      </div>
+  <div class="card">
+    <div class="card-header"><h3>核心指标</h3><span class="icon">📈</span></div>
+    <div class="stat-grid">
+      <div class="stat-item"><div class="stat-value">163</div><div class="stat-label">Hindsight 记忆</div></div>
+      <div class="stat-item"><div class="stat-value">7</div><div class="stat-label">活跃 Agent</div></div>
+      <div class="stat-item"><div class="stat-value">95%</div><div class="stat-label">记忆归属率</div></div>
+      <div class="stat-item"><div class="stat-value num">6</div><div class="stat-label">知识管道</div></div>
     </div>
   </div>
-
-  <!-- Footer -->
-  <div class="footer">
-    <p>天团记忆中枢 v2.1 &copy; 2026-05-12 | <code>~/.codebuddy/hermes/tiantuan_dashboard.html</code></p>
-    <p style="margin-top:0.25rem">Hindsight <span style="color:var(--accent2)">BenyAI Bank</span> | Obsidian <span style="color:var(--accent2)">地面真相</span> | GitHub <span style="color:var(--accent2)">hermes</span></p>
+  <div class="card">
+    <div class="card-header"><h3>记忆体系 (9层)</h3><span class="icon">🏗️</span></div>
+    <div class="layers">
+      <div class="layer-row"><span class="layer-num">1</span>CodeBuddy Native<span class="layer-status active">14条</span></div>
+      <div class="layer-row"><span class="layer-num">2</span>Hindsight Cloud<span class="layer-status active">163条</span></div>
+      <div class="layer-row"><span class="layer-num">3</span>Obsidian 地面真相<span class="layer-status active">12504+</span></div>
+      <div class="layer-row"><span class="layer-num">4</span>Hermes 基础设施<span class="layer-status active">69文件</span></div>
+      <div class="layer-row"><span class="layer-num">5</span>GitHub 版本控制<span class="layer-status active">v3.0</span></div>
+      <div class="layer-row"><span class="layer-num">6</span>执行纪律 Hook<span class="layer-status active">4/4</span></div>
+      <div class="layer-row"><span class="layer-num">7</span>审查引擎 v2.0<span class="layer-status active">5红线</span></div>
+      <div class="layer-row"><span class="layer-num">8</span>记忆增强引擎<span class="layer-status active">v1.0</span></div>
+      <div class="layer-row"><span class="layer-num n9">9</span>知识多向管道<span class="layer-status active">P1-P6</span></div>
+    </div>
   </div>
 </div>
 
-<script>
-// Auto-refresh every 30s
-setTimeout(() => location.reload(), 30000);
+<!-- Row 2: Three-Layer Architecture + Pipeline Status -->
+<div class="grid grid-2" style="margin-bottom:1.5rem">
+  <div class="card">
+    <div class="card-header"><h3>知识三层架构 v3.0</h3><span class="icon">🔗</span></div>
+    <div class="arch-row">
+      <div class="arch-box l1">
+        <h4 style="color:var(--accent2)">📥 输入层</h4>
+        <div class="arch-stat" style="color:var(--accent2)">Open Notebook</div>
+        <div class="arch-sys">Docker:5055 · DeepSeek V3</div>
+        <div class="arch-sys">PDF/视频/网页摄入</div>
+      </div>
+      <div class="arch-box l2">
+        <h4 style="color:var(--accent)">🧠 决策层</h4>
+        <div class="arch-stat" style="color:var(--accent)">Hindsight</div>
+        <div class="arch-sys">BenyAI Bank · MCP</div>
+        <div class="arch-sys">语义搜索+审核</div>
+      </div>
+      <div class="arch-box l3">
+        <h4 style="color:var(--warn)">💾 归档层</h4>
+        <div class="arch-stat" style="color:var(--warn)">Obsidian</div>
+        <div class="arch-sys">12504+ MD · @OB</div>
+        <div class="arch-sys">地面真相 · claude-skill</div>
+      </div>
+    </div>
+    <div style="font-size:0.7rem;color:var(--text-dim);text-align:center;margin-top:0.5rem">
+      <span class="protocol-badge first">先查</span> Hindsight
+      <span style="margin:0 4px">→</span>
+      <span class="protocol-badge second">再引</span> Obsidian
+      <span style="margin:0 4px">→</span>
+      <span class="protocol-badge third">后补</span> Notebook
+      <span style="margin:0 4px">→</span> 回写双归档
+    </div>
+  </div>
 
-// Animate gauge on load
+  <div class="card">
+    <div class="card-header"><h3>知识管道状态 (P1-P6)</h3><span class="icon">🔄</span></div>
+    <div class="pipeline-flow">
+      <div class="pipe-row">
+        <span class="pipe-tag in">P1</span><span class="pipe-arrow">→</span>
+        <span class="pipe-desc">Hindsight → 任务 (先查记忆)</span>
+        <span style="color:var(--success);font-size:0.7rem">✅ 已测</span>
+      </div>
+      <div class="pipe-row">
+        <span class="pipe-tag in">P2</span><span class="pipe-arrow">→</span>
+        <span class="pipe-desc">Obsidian → 任务 (再查文档)</span>
+        <span style="color:var(--success);font-size:0.7rem">✅ ripgrep</span>
+      </div>
+      <div class="pipe-row">
+        <span class="pipe-tag wait">P3</span><span class="pipe-arrow">→</span>
+        <span class="pipe-desc">Notebook → 任务 (最后进货)</span>
+        <span style="color:var(--warn);font-size:0.7rem">⏳ 待Docker</span>
+      </div>
+      <div class="pipe-row">
+        <span class="pipe-tag out">P4</span><span class="pipe-arrow">→</span>
+        <span class="pipe-desc">Notebook → Hindsight (发现存记忆)</span>
+        <span style="color:var(--accent);font-size:0.7rem">⚡ 代码就绪</span>
+      </div>
+      <div class="pipe-row">
+        <span class="pipe-tag out">P5</span><span class="pipe-arrow">→</span>
+        <span class="pipe-desc">Notebook → Obsidian (笔记归档)</span>
+        <span style="color:var(--accent);font-size:0.7rem">⚡ 代码就绪</span>
+      </div>
+      <div class="pipe-row">
+        <span class="pipe-tag out">P6</span><span class="pipe-arrow">→</span>
+        <span class="pipe-desc">Hindsight → Obsidian (每日同步)</span>
+        <span style="color:var(--accent);font-size:0.7rem">⚡ sync.py</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Row 3: Agent Activity + Quality -->
+<div class="grid grid-2" style="margin-bottom:1.5rem">
+  <div class="card">
+    <div class="card-header"><h3>Agent 记忆分布</h3><span class="icon">👥</span></div>
+    <div class="agent-bar">
+      <div class="agent-row"><span class="agent-name">HermesAgent</span><div class="agent-progress"><div class="agent-fill" style="width:100%;background:var(--accent)"></div></div><span class="agent-count">35</span></div>
+      <div class="agent-row"><span class="agent-name">BenyAgent</span><div class="agent-progress"><div class="agent-fill" style="width:37%;background:var(--accent2)"></div></div><span class="agent-count">13</span></div>
+      <div class="agent-row"><span class="agent-name">HYDAgent</span><div class="agent-progress"><div class="agent-fill" style="width:26%;background:var(--warn)"></div></div><span class="agent-count">9</span></div>
+      <div class="agent-row"><span class="agent-name">ContentAgent</span><div class="agent-progress"><div class="agent-fill" style="width:23%;background:var(--danger)"></div></div><span class="agent-count">8</span></div>
+      <div class="agent-row"><span class="agent-name">GLOagent</span><div class="agent-progress"><div class="agent-fill" style="width:14%;background:#a78bfa"></div></div><span class="agent-count">5</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header"><h3>记忆质量分布</h3><span class="icon">⭐</span></div>
+    <div class="quality-bars">
+      <div class="quality-bar s" style="height:0%"><span>0</span></div>
+      <div class="quality-bar a" style="height:8%"><span>2</span></div>
+      <div class="quality-bar b" style="height:44%"><span>11</span></div>
+      <div class="quality-bar c" style="height:100%"><span>25</span></div>
+      <div class="quality-bar d" style="height:24%"><span>6</span></div>
+    </div>
+    <div style="display:flex;justify-content:space-around;margin-top:0.5rem;font-size:0.7rem;color:var(--text-dim)">
+      <span>S (90+)</span><span>A (75+)</span><span>B (60+)</span><span>C (40+)</span><span>D (<40)</span>
+    </div>
+  </div>
+</div>
+
+<!-- Row 4: Timeline + Skills -->
+<div class="grid grid-2">
+  <div class="card">
+    <div class="card-header"><h3>最近决策 & 事件</h3><span class="icon">⏱️</span></div>
+    <div class="timeline">
+      <div class="timeline-item severity-new">
+        <span class="timeline-date">05-12</span>
+        <span class="timeline-content">知识多向管道 v3.0 — P1-P6六管道打通 + Open Notebook部署</span>
+      </div>
+      <div class="timeline-item severity-new">
+        <span class="timeline-date">05-12</span>
+        <span class="timeline-content">审查引擎 v2.0 — requesting-code-review + 5红线 + Cold-Context</span>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-date">05-12</span>
+        <span class="timeline-content">G8-G12 质量引擎 — Context同步 + 冲突检测 + GitHub + 仪表盘</span>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-date">05-12</span>
+        <span class="timeline-content">G1-G7 审计补强 — 95%归属 + Hook测试 + 衰减 + 质量评分</span>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-date">05-12</span>
+        <span class="timeline-content">执行纪律 v2.1 — 4 Hooks × 6 Rules 自动化强制执行</span>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-date">05-12</span>
+        <span class="timeline-content">记忆增强 v1.0 — 渐进注入 + AI压缩 + 自动捕获</span>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-date">05-09</span>
+        <span class="timeline-content">Beny终审 HYD V1.0 开发准则 — 8条核心决策通过</span>
+      </div>
+      <div class="timeline-item severity-high">
+        <span class="timeline-date">05-07</span>
+        <span class="timeline-content">Hindsight v3.0 博导权限绑定 — HermesAgent 唯一写入</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h3>已加载技能 & 待机</h3><span class="icon">🧰</span></div>
+    <div class="pipeline-flow">
+      <div class="pipe-row">
+        <span class="pipe-tag in">✅</span>
+        <span class="pipe-desc">requesting-code-review (Superpowers)</span>
+      </div>
+      <div class="pipe-row">
+        <span class="pipe-tag in">✅</span>
+        <span class="pipe-desc">claude-obsidian-skill (@OB增强)</span>
+      </div>
+      <div class="pipe-row">
+        <span class="pipe-tag in">✅</span>
+        <span class="pipe-desc">mcp-builder (Anthropic官方)</span>
+      </div>
+      <div class="pipe-row">
+        <span class="pipe-tag in">✅</span>
+        <span class="pipe-desc">obsidian-agent (@OB 基础)</span>
+      </div>
+      <div class="pipe-row">
+        <span class="pipe-tag in">✅</span>
+        <span class="pipe-desc">frontend-design (仪表盘)</span>
+      </div>
+      <div class="pipe-row">
+        <span class="pipe-tag in">✅</span>
+        <span class="pipe-desc">planning-with-files-zh</span>
+      </div>
+      <div class="pipe-row" style="opacity:0.5">
+        <span class="pipe-tag wait">⏸</span>
+        <span class="pipe-desc">React Best Practices (Vercel) — 待React项目</span>
+      </div>
+    </div>
+    <div style="margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid var(--border)">
+      <div style="font-size:0.7rem;color:var(--text-dim);margin-bottom:0.3rem">🟢 可用模块</div>
+      <div class="stat-grid">
+        <div class="stat-item"><div class="stat-value">4</div><div class="stat-label">引擎</div></div>
+        <div class="stat-item"><div class="stat-value">4</div><div class="stat-label">Hook</div></div>
+        <div class="stat-item"><div class="stat-value">6</div><div class="stat-label">管道</div></div>
+        <div class="stat-item"><div class="stat-value">7</div><div class="stat-label">Skill</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <p>天团记忆中枢 v3.0 &copy; 2026-05-12 | <code>~/.codebuddy/hermes/tiantuan_dashboard.html</code></p>
+  <p style="margin-top:0.25rem">Hindsight <span style="color:var(--accent2)">BenyAI Bank</span> | Obsidian <span style="color:var(--accent2)">地面真相</span> | GitHub <span style="color:var(--accent2)">hermes</span> | Open Notebook <span style="color:var(--accent2)">:5055</span></p>
+</footer>
+</div>
+<script>
+setTimeout(() => location.reload(), 60000);
 document.addEventListener('DOMContentLoaded', () => {
-  document.querySelectorAll('.agent-fill').forEach((el, i) => {
-    el.style.transitionDelay = `${i * 0.1}s`;
-  });
+  document.querySelectorAll('.agent-fill').forEach((el,i) => { el.style.transitionDelay = `${i*0.1}s`; });
 });
 </script>
-
 </body>
 </html>
