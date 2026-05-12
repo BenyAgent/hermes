@@ -1,0 +1,24 @@
+RTK Installation Guide  
+  
+RTK (Rust Token Killer) is a CLI proxy tool that reduces LLM token consumption by 60-90%%. 
+  
+Installation Methods:  
+  
+Method 1: Using Rust (Recommended if Rust is installed)  
+  cargo install rtk  
+  
+Method 2: Download Pre-built Binary  
+  Visit: https://github.com/rtk-ai/rtk/releases  
+  Download rtk.exe for Windows  
+  Add to PATH 
+  
+Usage:  
+  rtk -- your-command  
+  Example: rtk -- cargo test  
+  
+For CodeBuddy Integration:  
+  RTK can be integrated with shell tools to automatically compress  
+  command outputs before they reach the LLM context.  
+  
+Documentation: https://www.rtk-ai.app/  
+GitHub: https://github.com/rtk-ai/rtk 

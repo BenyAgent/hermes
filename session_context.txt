@@ -1,0 +1,26 @@
+
+============================================================
+ 天团记忆上下文 (自动加载)
+============================================================
+
+[系统状态]
+  - 总记忆数: 100
+  - 活跃Agent: 4
+  - Obsidian快照: E:/Obsidian/天团知识库/Hindsight快照/_latest_snapshot.md
+
+[活跃任务] (0个)
+
+[最近关键记忆]
+  1. [observation] 天团系统配置 v1.0 已完成，包含 Hindsight Bank、Hindsight MCP、Hermes MCP 及控制器配置。...
+  2. [world] 天团完成了Hindsight记忆系统集成v2.1，实现了同步API调用、多Agent命名空间隔离及密钥安全加固。 | When: 2026-...
+  3. [experience] 天团系统配置 v1.0 已完成，包含 Hindsight Bank、Hindsight MCP、Hermes MCP 及控制器配置。 | W...
+  4. [observation] 天团于2026年5月7日完成了Hindsight记忆系统集成v2.1，功能包含同步API调用、多Agent命名空间隔离及密钥安全加固。...
+  5. [world] 天团治理自动化是 Beny 的核心业务优先级，包括质量体系自动化和协作流程标准化。 | Involving: Beny...
+
+[Hindsight 状态]
+  - 云端Bank: BenyAI (已连接)
+  - 博导身份: hermes-boyu-controller
+  - 权限: 写入锁定 (仅Hermes可写)
+
+提示: 使用 recall("关键词") 检索更多记忆
+============================================================

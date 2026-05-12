@@ -1,0 +1,189 @@
+# 工具优先级配置
+
+# 工具优先级定义 (1-10, 越高越优先)
+tool_priorities:
+
+  # ========== 抓取工具 ==========
+  抓取:
+    jina_reader:
+      priority: 8
+      cost: 1
+      avg_time_ms: 500
+      description: "单页精准抓取，AI优化格式输出"
+      best_for:
+        - 快速查询
+        - Markdown格式
+        - 简单页面
+    
+    scrapling:
+      priority: 7
+      cost: 2
+      avg_time_ms: 800
+      description: "智能解析反爬页面"
+      best_for:
+        - 中等复杂度页面
+        - 有反爬机制
+        - CSS选择器解析
+    
+    crawl4ai:
+      priority: 6
+      cost: 5
+      avg_time_ms: 5000
+      description: "大规模批量抓取"
+      best_for:
+        - 批量URL
+        - 深度爬取
+        - 100+页面
+      requires_permission: true  # 需要额外权限
+    
+    camoufox:
+      priority: 5
+      cost: 8
+      avg_time_ms: 3000
+      description: "反检测浏览器"
+      best_for:
+        - Cloudflare
+        - 需要登录
+        - JavaScript渲染
+        - 强反爬
+      requires_permission: true
+
+  # ========== 搜索工具 ==========
+  搜索:
+    tavily_search:
+      priority: 9
+      cost: 3
+      avg_time_ms: 1000
+      description: "AI优化精准搜索"
+      best_for:
+        - 精准查询
+        - 需要AI优化结果
+        - 研究任务
+      requires_api_key: true
+    
+    duckduckgo_search:
+      priority: 7
+      cost: 1
+      avg_time_ms: 1500
+      description: "兜底免费搜索"
+      best_for:
+        - 免费搜索
+        - 隐私保护
+        - 兜底降级
+
+  # ========== 文档工具 ==========
+  文档:
+    pandoc_convert:
+      priority: 7
+      cost: 2
+      avg_time_ms: 2000
+      description: "通用格式转换"
+      best_for:
+        - md转docx
+        - html转md
+        - 批量转换
+    
+    marker_pdf:
+      priority: 6
+      cost: 4
+      avg_time_ms: 3000
+      description: "PDF转Markdown"
+      best_for:
+        - PDF解析
+        - 学术论文
+        - 高精度转换
+
+  # ========== 表达工具 ==========
+  表达:
+    whisper_speech:
+      priority: 7
+      cost: 5
+      avg_time_ms: 3000
+      description: "语音识别转文字"
+      best_for:
+        - 音频转文字
+        - 会议记录
+        - 语音分析
+    
+    tts_speak:
+      priority: 6
+      cost: 3
+      avg_time_ms: 2000
+      description: "文字转语音播报"
+      best_for:
+        - 语音播报
+        - 有声内容
+
+  # ========== 自我进化工具 ==========
+  进化:
+    self_optimize:
+      priority: 3
+      cost: 10
+      avg_time_ms: 10000
+      description: "自我优化分析"
+      best_for:
+        - 定期优化
+        - 性能分析
+      runs_in_background: true
+
+# ========== 场景-工具推荐 ==========
+scene_recommendations:
+  紧急查询:
+    primary: tavily_search
+    secondary:
+      - jina_reader
+      - duckduckgo_search
+    fallback: duckduckgo_search
+  
+  图像生成:
+    primary: dalle
+    secondary:
+      - stable_diffusion
+      - image_generator
+    fallback: image_generator
+  
+  文档处理:
+    primary: pandoc_convert
+    secondary:
+      - marker_pdf
+    fallback: pandoc_convert
+  
+  网页抓取:
+    primary: jina_reader
+    secondary:
+      - scrapling
+      - camoufox
+      - crawl4ai
+    fallback: jina_reader
+  
+  自我进化:
+    primary: self_optimize
+    secondary: []
+    fallback: self_optimize
+    schedule: "daily"  # 每日定时执行
+
+# ========== 成本追踪 ==========
+cost_tracking:
+  enabled: true
+  
+  # 成本单位: credits
+  unit: "credits"
+  
+  # 免费额度
+  free_tier:
+    daily_limit: 100
+    monthly_limit: 2000
+  
+  # 工具成本表
+  costs:
+    tavily_search: 3
+    duckduckgo_search: 0
+    jina_reader: 1
+    scrapling: 2
+    crawl4ai: 5
+    camoufox: 8
+    pandoc_convert: 2
+    marker_pdf: 4
+    whisper_speech: 5
+    tts_speak: 3
+    self_optimize: 10

@@ -1,0 +1,19 @@
+# Hermes Hindsight - 敏感文件排除
+.env
+*.key
+*secret*
+*password*
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# 数据库
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE
+.vscode/
+.idea/

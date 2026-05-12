@@ -1,0 +1,56 @@
+BenyAI Token Management Setup Summary  
+================================================  
+  
+Generated: 2026-04-29  
+ 
+1. TOKSCALE  
+====================  
+Status: INSTALLED (v2.0.27)  
+Command: npx tokscale@latest  
+  
+Features:  
+  - Real-time token consumption monitoring  
+  - Hermes data filtering  
+  - Weekly consumption trends  
+  - JSON data export  
+  
+  
+2. HERMES HUDUI  
+====================  
+Status: INSTALLED  
+Location: c:/Users/Beny/.codebuddy/hermes/hermes-hudui  
+  
+Quick Start:  
+  Method 1: Run the startup script  
+    cd c:/Users/Beny/.codebuddy/hermes  
+    start_hermes_hudui.bat  
+  
+  Method 2: Manual startup  
+    Terminal 1: python backend/main.py  
+    Terminal 2: cd frontend && npm run dev  
+  
+  Open in browser: http://localhost:3001  
+ 
+3. RTK (Rust Token Killer)  
+=============================  
+Status: PENDING MANUAL INSTALLATION  
+Details: See rtk_setup/RTK_INSTALL_GUIDE.txt  
+  
+Installation Options:  
+  
+Option 1: Install Rust first, then use cargo  
+  1. Visit https://rustup.rs  
+  2. Install Rust  
+  3. Run: cargo install rtk  
+  
+Option 2: Download pre-built binary  
+  1. Visit https://github.com/rtk-ai/rtk/releases  
+  2. Download Windows binary (rtk.exe)  
+  3. Add to system PATH  
+  
+Benefits:  
+  - Reduces token consumption by 60-90%%  
+  - Compresses CLI output automatically  
+  - Works with long-output commands (cargo test, docker, etc.)  
+  
+Documentation: https://www.rtk-ai.app/ 

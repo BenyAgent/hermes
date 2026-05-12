@@ -1,0 +1,42 @@
+{
+  "operations": {
+    "delete_db": {
+      "description": "删除数据库/数据表",
+      "severity": "critical",
+      "requires_confirmation": true,
+      "auto_expire_minutes": 5
+    },
+    "drop_production_data": {
+      "description": "删除生产环境数据",
+      "severity": "critical",
+      "requires_confirmation": true,
+      "auto_expire_minutes": 5
+    },
+    "modify_system_config": {
+      "description": "修改系统核心配置",
+      "severity": "high",
+      "requires_confirmation": true,
+      "auto_expire_minutes": 15
+    },
+    "deploy_production": {
+      "description": "部署到生产环境",
+      "severity": "high",
+      "requires_confirmation": true,
+      "auto_expire_minutes": 10
+    },
+    "modify_memory_bank": {
+      "description": "修改Hindsight记忆库",
+      "severity": "medium",
+      "requires_confirmation": false,
+      "auto_expire_minutes": 30
+    },
+    "execute_shell_command": {
+      "description": "执行Shell命令",
+      "severity": "medium",
+      "requires_confirmation": false,
+      "auto_expire_minutes": 15
+    }
+  },
+  "version": "1.0",
+  "updated_at": "2026-05-08T08:31:16.662577+00:00"
+}

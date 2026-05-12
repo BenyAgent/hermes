@@ -1,0 +1,171 @@
+# Hermes MCP Core 配置
+
+# MCP 服务配置
+server:
+  name: "hermes-mcp-core"
+  version: "1.0.0"
+  port: 8765
+  protocol: "stdio"  # stdio 或 http
+
+# 中枢指挥官角色配置
+hermes:
+  role: "central-commander"
+  description: "BenyAI天团的中枢指挥官"
+  
+  # 核心权限
+  permissions:
+    - "tool_control"       # 接管所有工具调用权限
+    - "memory_read"        # 读取Hindsight记忆数据
+    - "cost_tracking"      # 读取Tokscale成本数据
+    - "evolution_control"   # 联动自我进化模块
+  
+  # 不执行具体技能
+  restrictions:
+    - "no_direct_execution"  # 不直接执行工具，只调度
+    - "no_business_logic"    # 不执行业务逻辑
+
+# 调度规则配置
+scheduler:
+  # 三维决策权重
+  weights:
+    scene_priority: 0.4    # 场景优先级
+    cost_optimal: 0.3     # 成本最优
+    efficiency_max: 0.3   # 效率最高
+  
+  # 场景优先级定义
+  scene_priorities:
+    紧急查询: 10
+    图像生成: 7
+    文档处理: 6
+    网页抓取: 8
+    自我进化: 3
+    常规任务: 5
+  
+  # 工具场景适配
+  tool_scene_affinity:
+    紧急查询:
+      - tavily_search
+      - jina_reader
+      - duckduckgo_search
+    图像生成:
+      - image_generator
+      - dalle
+      - stable_diffusion
+    文档处理:
+      - pandoc_convert
+      - marker_pdf
+    网页抓取:
+      - jina_reader
+      - scrapling
+      - camoufox
+      - crawl4ai
+    自我进化:
+      - self_optimize
+      - learn_from_logs
+
+# 冲突规则配置
+conflict_rules:
+  # 冲突矩阵
+  matrix:
+    crawl4ai:
+      - scrapling
+      - camoufox
+    scrapling:
+      - crawl4ai
+    camoufox:
+      - crawl4ai
+      - scrapling
+  
+  # 降级映射
+  fallback:
+    crawl4ai: jina_reader
+    scrapling: jina_reader
+    camoufox: scrapling
+    tavily_search: duckduckgo_search
+  
+  # 高优先级工具 (同一时刻只能有一个)
+  high_priority:
+    - crawl4ai
+    - camoufox
+
+# 自主学习配置
+autonomous_learning:
+  enabled: true
+  
+  # 学习周期 (小时)
+  learning_cycle_hours: 24
+  
+  # 遗传算法参数
+  genetic_algorithm:
+    population_size: 20
+    generations: 10
+    mutation_rate: 0.1
+    crossover_rate: 0.7
+  
+  # 自动适配新工具
+  auto_discover_tools: true
+  
+  # 自动爬取最优实践
+  auto_scrape_best_practices:
+    enabled: true
+    sources:
+      - github
+      - arxiv
+      - twitter
+    interval_hours: 168  # 一周一次
+
+# 技能组合链模板
+skill_chains:
+  网页抓取转语音:
+    description: "抓取网页 → 转为语音播报"
+    steps:
+      - tool: jina_reader
+        output: markdown
+      - tool: whisper_speech
+        input_map:
+          text: markdown
+  
+  批量抓取转文档:
+    description: "批量抓取 → 合并为PDF"
+    steps:
+      - tool: crawl4ai
+        output: pages
+      - tool: marker_pdf
+        input_map:
+          content: pages
+  
+  深度研究链:
+    description: "搜索 → 读取详情 → 深度解析"
+    steps:
+      - tool: tavily_search
+        output: initial_results
+      - tool: jina_reader
+        input_map:
+          url: top_result
+        output: detail
+      - tool: scrapling
+        input_map:
+          url: detail.url
+
+# Hindsight 集成配置
+hindsight:
+  api_key: "${HINDSIGHT_API_KEY}"
+  bank_id: "BenyAI"
+  enabled: true
+
+# Tokscale 集成配置 (预留)
+tokscale:
+  api_key: "${TOKSCALE_API_KEY}"
+  enabled: false  # 待实现
+
+# 日志配置
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "c:/Users/Beny/.codebuddy/hermes/logs/mcp_core.log"
+  
+  # 调度日志
+  scheduling_logs:
+    enabled: true
+    path: "c:/Users/Beny/.codebuddy/hermes/logs/scheduling_logs"
+    max_entries: 10000

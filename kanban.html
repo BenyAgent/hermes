@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>天团 Kanban — 多Agent任务看板</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #0f1117; color: #e1e4e8; min-height: 100vh;
+  padding: 20px;
+}
+.header {
+  text-align: center; padding: 20px; margin-bottom: 20px;
+  border-bottom: 1px solid #21262d;
+}
+.header h1 { font-size: 24px; color: #58a6ff; margin-bottom: 8px; }
+.header p { color: #8b949e; font-size: 14px; }
+.header .stats { display: flex; gap: 16px; justify-content: center; margin-top: 12px; }
+.header .stat { background: #161b22; padding: 8px 16px; border-radius: 8px; border: 1px solid #30363d; }
+.header .stat .num { font-size: 20px; font-weight: bold; color: #58a6ff; }
+.header .stat .label { font-size: 11px; color: #8b949e; }
+
+.board { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.column {
+  background: #161b22; border-radius: 12px; border: 1px solid #30363d;
+  width: 260px; min-height: 300px; display: flex; flex-direction: column;
+}
+.column-header {
+  padding: 14px 16px; border-bottom: 1px solid #21262d;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.column-header h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 1px; }
+.column-header .count { 
+  background: #21262d; color: #8b949e; padding: 2px 8px; border-radius: 10px;
+  font-size: 12px;
+}
+.col-todo h2 { color: #f0883e; }
+.col-progress h2 { color: #58a6ff; }
+.col-review h2 { color: #d2a84e; }
+.col-done h2 { color: #3fb950; }
+
+.column-body { flex: 1; padding: 12px; overflow-y: auto; min-height: 100px; }
+
+.card {
+  background: #21262d; border: 1px solid #30363d; border-radius: 8px;
+  padding: 12px; margin-bottom: 10px; cursor: grab;
+  transition: all 0.2s;
+}
+.card:hover { border-color: #58a6ff; transform: translateY(-1px); }
+.card:active { cursor: grabbing; }
+.card .title { font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #e1e4e8; }
+.card .meta { display: flex; gap: 8px; flex-wrap: wrap; font-size: 11px; }
+.card .agent {
+  padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 600;
+}
+.agent-hermes { background: #58a6ff22; color: #58a6ff; }
+.agent-code { background: #3fb95022; color: #3fb950; }
+.agent-hyd { background: #f0883e22; color: #f0883e; }
+.agent-beny { background: #d2a84e22; color: #d2a84e; }
+.agent-glo { background: #a371f722; color: #a371f7; }
+.agent-ct { background: #f778ba22; color: #f778ba; }
+.agent-wm { background: #39d2c022; color: #39d2c0; }
+.agent-obsidian { background: #76839022; color: #768390; }
+
+.priority { font-size: 10px; padding: 1px 6px; border-radius: 3px; }
+.priority-high { background: #f8514922; color: #f85149; border: 1px solid #f8514944; }
+.priority-mid { background: #d2992222; color: #d29922; border: 1px solid #d2992244; }
+.priority-low { background: #3fb95022; color: #3fb950; border: 1px solid #3fb95044; }
+
+.date { color: #8b949e; font-size: 10px; }
+
+.add-btn {
+  background: #238636; color: white; border: none; padding: 8px 16px;
+  border-radius: 8px; cursor: pointer; font-size: 13px; margin: 12px;
+  transition: background 0.2s;
+}
+.add-btn:hover { background: #2ea043; }
+
+.modal {
+  display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.7); z-index: 1000;
+  justify-content: center; align-items: center;
+}
+.modal.active { display: flex; }
+.modal-box {
+  background: #161b22; border: 1px solid #30363d; border-radius: 12px;
+  padding: 24px; width: 400px; max-width: 90vw;
+}
+.modal-box h3 { color: #58a6ff; margin-bottom: 16px; }
+.modal-box label { display: block; font-size: 12px; color: #8b949e; margin-bottom: 4px; }
+.modal-box input, .modal-box select, .modal-box textarea {
+  width: 100%; background: #0d1117; border: 1px solid #30363d; border-radius: 6px;
+  color: #e1e4e8; padding: 8px 12px; margin-bottom: 12px; font-size: 13px;
+}
+.modal-box textarea { height: 80px; resize: vertical; }
+.modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
+.modal-actions button { padding: 8px 16px; border-radius: 6px; font-size: 13px; cursor: pointer; border: none; }
+.btn-save { background: #238636; color: white; }
+.btn-cancel { background: #21262d; color: #8b949e; border: 1px solid #30363d; }
+
+.filter-bar {
+  display: flex; gap: 8px; justify-content: center; margin-bottom: 20px; flex-wrap: wrap;
+}
+.filter-bar button {
+  background: #21262d; color: #8b949e; border: 1px solid #30363d;
+  padding: 6px 14px; border-radius: 8px; cursor: pointer; font-size: 12px;
+}
+.filter-bar button.active { background: #58a6ff22; color: #58a6ff; border-color: #58a6ff44; }
+
+.empty-state {
+  text-align: center; color: #484f58; padding: 40px 20px; font-size: 13px;
+}
+
+.export-bar {
+  text-align: center; margin-top: 20px;
+}
+.export-bar button {
+  background: #21262d; color: #8b949e; border: 1px solid #30363d;
+  padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 12px; margin: 0 4px;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🔷 天团 Kanban — 多Agent协作看板</h1>
+  <p>BenyAI Team Task Board · Hindsight Cloud Sync</p>
+  <div class="stats" id="statsBar"></div>
+</div>
+
+<div class="filter-bar">
+  <button class="active" onclick="filterAgent('all')">全部</button>
+  <button onclick="filterAgent('HermesAgent')">Hermes</button>
+  <button onclick="filterAgent('CodeAgent')">Code</button>
+  <button onclick="filterAgent('HYDAgent')">HYD</button>
+  <button onclick="filterAgent('GloAgent')">GLO</button>
+  <button onclick="filterAgent('ContentAgent')">CT</button>
+  <button onclick="filterAgent('WMAgent')">WM</button>
+  <button onclick="filterAgent('ObsidianAgent')">Obsidian</button>
+</div>
+
+<div class="board">
+  <div class="column col-todo">
+    <div class="column-header"><h2>📋 Todo</h2><span class="count" id="count-todo">0</span></div>
+    <div class="column-body" id="col-todo" ondragover="allowDrop(event)" ondrop="drop(event, 'todo')"></div>
+    <button class="add-btn" onclick="openModal('todo')">+ 新建任务</button>
+  </div>
+  <div class="column col-progress">
+    <div class="column-header"><h2>🚀 In Progress</h2><span class="count" id="count-progress">0</span></div>
+    <div class="column-body" id="col-progress" ondragover="allowDrop(event)" ondrop="drop(event, 'in_progress')"></div>
+  </div>
+  <div class="column col-review">
+    <div class="column-header"><h2>👁️ Review</h2><span class="count" id="count-review">0</span></div>
+    <div class="column-body" id="col-review" ondragover="allowDrop(event)" ondrop="drop(event, 'review')"></div>
+  </div>
+  <div class="column col-done">
+    <div class="column-header"><h2>✅ Done</h2><span class="count" id="count-done">0</span></div>
+    <div class="column-body" id="col-done" ondragover="allowDrop(event)" ondrop="drop(event, 'done')"></div>
+  </div>
+</div>
+
+<div class="modal" id="taskModal">
+  <div class="modal-box">
+    <h3 id="modalTitle">新建任务</h3>
+    <label>任务标题</label><input id="taskTitle" placeholder="输入任务标题...">
+    <label>描述</label><textarea id="taskDesc" placeholder="任务描述..."></textarea>
+    <label>指派 Agent</label>
+    <select id="taskAgent">
+      <option value="HermesAgent">HermesAgent (审查/调试)</option>
+      <option value="CodeAgent">CodeAgent (全栈兜底)</option>
+      <option value="HYDAgent">HYDAgent (热缩管生产)</option>
+      <option value="GloAgent">GloAgent (网站开发)</option>
+      <option value="ContentAgent">ContentAgent (SEO/社媒)</option>
+      <option value="WMAgent">WMAgent (运维数据)</option>
+      <option value="ObsidianAgent">ObsidianAgent (知识库)</option>
+      <option value="BenyAgent">BenyAgent (决策)</option>
+    </select>
+    <label>优先级</label>
+    <select id="taskPriority">
+      <option value="high">🔴 高</option>
+      <option value="mid" selected>🟡 中</option>
+      <option value="low">🟢 低</option>
+    </select>
+    <input type="hidden" id="taskStatus" value="todo">
+    <input type="hidden" id="editId" value="">
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">取消</button>
+      <button class="btn-save" onclick="saveTask()">保存</button>
+    </div>
+  </div>
+</div>
+
+<div class="export-bar">
+  <button onclick="exportJSON()">📥 导出 JSON</button>
+  <button onclick="exportMD()">📥 导出 Markdown</button>
+  <button onclick="syncToTaskHub()">☁️ 同步到 Task Hub</button>
+</div>
+
+<script>
+// Task data
+const STORAGE_KEY = 'tiantuan_kanban_tasks';
+let tasks = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+let currentFilter = 'all';
+
+// Seed default tasks if empty
+if (tasks.length === 0) {
+  tasks = [
+    { id:'T001', title:'HYD生产管理系统 Phase1 启动', desc:'启动生产计划排程M01模块开发', agent:'CodeAgent', priority:'high', status:'in_progress', created:'2026-05-06' },
+    { id:'T002', title:'Hindsight双通道验证', desc:'验证hermes-mcp-core + hindsight-tiantuan MCP双通道', agent:'HermesAgent', priority:'high', status:'done', created:'2026-05-08' },
+    { id:'T003', title:'全息记忆种子数据注入', desc:'将天团规则/技术栈/配置写入Hindsight长期记忆', agent:'HermesAgent', priority:'high', status:'done', created:'2026-05-08' },
+    { id:'T004', title:'Kanban看板系统开发', desc:'构建多Agent可视化任务看板，含拖拽/过滤/导出', agent:'CodeAgent', priority:'high', status:'in_progress', created:'2026-05-08' },
+    { id:'T005', title:'审批网关开发', desc:'MCP全局自治审批系统，危险操作拦截+确认码', agent:'CodeAgent', priority:'high', status:'in_progress', created:'2026-05-08' },
+    { id:'T006', title:'glohst.com 产品页锚点填充', desc:'G-APEX/HDY页面产品分类锚点导航开发', agent:'GloAgent', priority:'mid', status:'todo', created:'2026-05-08' },
+    { id:'T007', title:'谷歌收录初始化', desc:'glohst.com Search Console提交+站点地图', agent:'ContentAgent', priority:'mid', status:'todo', created:'2026-05-08' },
+    { id:'T008', title:'HYD质量手册条款覆盖补充', desc:'ISO13485 & IATF16949 条款缺失项补全', agent:'HYDAgent', priority:'mid', status:'todo', created:'2026-05-06' },
+    { id:'T009', title:'网站可用性监控部署', desc:'Uptime≥99.9%监控+告警配置', agent:'WMAgent', priority:'low', status:'todo', created:'2026-05-08' },
+    { id:'T010', title:'天团架构决策归档', desc:'将本次四通道打通决策归档到Obsidian', agent:'ObsidianAgent', priority:'mid', status:'review', created:'2026-05-08' },
+  ];
+  saveTasks();
+}
+
+function saveTasks() { localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks)); }
+
+function getTasksByStatus(status) {
+  return tasks.filter(t => {
+    if (currentFilter === 'all') return t.status === status;
+    return t.status === status && t.agent === currentFilter;
+  });
+}
+
+function renderBoard() {
+  ['todo','in_progress','review','done'].forEach(status => {
+    const col = document.getElementById('col-'+status);
+    const items = getTasksByStatus(status);
+    document.getElementById('count-'+status).textContent = items.length;
+    if (items.length === 0) {
+      col.innerHTML = '<div class="empty-state">拖放任务到此处</div>';
+    } else {
+      col.innerHTML = items.map(t => `
+        <div class="card" draggable="true" ondragstart="drag(event)" id="card-${t.id}">
+          <div class="title">${t.title}</div>
+          ${t.desc ? `<div style="font-size:11px;color:#8b949e;margin-bottom:4px;">${t.desc.substring(0,60)}${t.desc.length>60?'...':''}</div>` : ''}
+          <div class="meta">
+            <span class="agent agent-${getAgentClass(t.agent)}">${t.agent}</span>
+            <span class="priority priority-${t.priority}">${t.priority==='high'?'🔴高':t.priority==='mid'?'🟡中':'🟢低'}</span>
+            <span class="date">${t.created}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+  });
+  updateStats();
+}
+
+function getAgentClass(agent) {
+  const map = { HermesAgent:'hermes', CodeAgent:'code', HYDAgent:'hyd', GloAgent:'glo', ContentAgent:'ct', WMAgent:'wm', ObsidianAgent:'obsidian', BenyAgent:'beny' };
+  return map[agent] || 'code';
+}
+
+function updateStats() {
+  const total = tasks.length;
+  const done = tasks.filter(t=>t.status==='done').length;
+  const progress = tasks.filter(t=>t.status==='in_progress').length;
+  document.getElementById('statsBar').innerHTML = `
+    <div class="stat"><div class="num">${total}</div><div class="label">总任务</div></div>
+    <div class="stat"><div class="num">${progress}</div><div class="label">进行中</div></div>
+    <div class="stat"><div class="num">${done}</div><div class="label">已完成</div></div>
+    <div class="stat"><div class="num">${Math.round(done/total*100)||0}%</div><div class="label">完成率</div></div>
+  `;
+}
+
+function filterAgent(agent) {
+  currentFilter = agent;
+  document.querySelectorAll('.filter-bar button').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  renderBoard();
+}
+
+// Drag & Drop
+function allowDrop(e) { e.preventDefault(); }
+function drag(e) { e.dataTransfer.setData('text', e.target.closest('.card').id.replace('card-','')); }
+function drop(e, newStatus) {
+  e.preventDefault();
+  const id = e.dataTransfer.getData('text');
+  const task = tasks.find(t => t.id === id);
+  if (task) { task.status = newStatus; saveTasks(); renderBoard(); }
+}
+
+// Modal
+function openModal(status) {
+  document.getElementById('taskStatus').value = status;
+  document.getElementById('editId').value = '';
+  document.getElementById('taskTitle').value = '';
+  document.getElementById('taskDesc').value = '';
+  document.getElementById('taskAgent').value = 'CodeAgent';
+  document.getElementById('taskPriority').value = 'mid';
+  document.getElementById('modalTitle').textContent = '新建任务';
+  document.getElementById('taskModal').classList.add('active');
+}
+function closeModal() { document.getElementById('taskModal').classList.remove('active'); }
+
+function saveTask() {
+  const id = document.getElementById('editId').value;
+  const task = {
+    id: id || 'T'+String(tasks.length+1).padStart(3,'0'),
+    title: document.getElementById('taskTitle').value || '未命名任务',
+    desc: document.getElementById('taskDesc').value,
+    agent: document.getElementById('taskAgent').value,
+    priority: document.getElementById('taskPriority').value,
+    status: document.getElementById('taskStatus').value,
+    created: new Date().toISOString().split('T')[0]
+  };
+  if (id) {
+    const idx = tasks.findIndex(t => t.id === id);
+    if (idx >= 0) tasks[idx] = task;
+  } else {
+    tasks.push(task);
+  }
+  saveTasks(); renderBoard(); closeModal();
+}
+
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(tasks, null, 2)], {type:'application/json'});
+  download(blob, 'tiantuan_kanban_'+new Date().toISOString().split('T')[0]+'.json');
+}
+function exportMD() {
+  let md = '# 天团 Kanban 导出\n\n';
+  ['todo','in_progress','review','done'].forEach(s => {
+    md += `\n## ${s==='todo'?'📋 Todo':s==='in_progress'?'🚀 In Progress':s==='review'?'👁️ Review':'✅ Done'}\n\n`;
+    tasks.filter(t => t.status === s).forEach(t => {
+      md += `- **${t.title}** | ${t.agent} | ${t.priority} | ${t.created}\n`;
+      if (t.desc) md += `  > ${t.desc}\n`;
+    });
+  });
+  const blob = new Blob([md], {type:'text/markdown'});
+  download(blob, 'tiantuan_kanban_'+new Date().toISOString().split('T')[0]+'.md');
+}
+function syncToTaskHub() {
+  const hubText = tasks.map(t => 
+    `| ${t.id} | ${t.title} | \`${t.status}\` | ${t.created} | ${t.agent} |`
+  ).join('\n');
+  localStorage.setItem('tiantuan_task_hub_sync', hubText);
+  alert('✅ 已同步到本地 Task Hub\n' + hubText + '\n\n可复制到 .codebuddy/hindsight_task_hub.md');
+}
+function download(blob, name) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = name; a.click();
+}
+
+renderBoard();
+</script>
+</body>
+</html>
