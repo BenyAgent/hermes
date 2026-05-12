@@ -165,7 +165,9 @@ def pack(output_path: str = None):
     """打包重生包为 ZIP"""
     if output_path is None:
         date = datetime.now().strftime("%Y%m%d")
-        output_path = str(Path.home() / f"TIANTUAN_REBIRTH_{date}.zip")
+        obsidian_base = Path("E:/Obsidian/天团知识库/天团")
+        obsidian_base.mkdir(parents=True, exist_ok=True)
+        output_path = str(obsidian_base / f"TIANTUAN_REBIRTH_{date}.zip")
 
     print(f"[打包] 生成 {output_path}")
 
