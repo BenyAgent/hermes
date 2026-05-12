@@ -3,123 +3,175 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>天团记忆中枢 v3.0</title>
+<title>天团记忆中枢 v3.0 · Command Center</title>
 <style>
 :root {
-  --bg: #0a0a0f;
-  --surface: #141420;
-  --surface2: #1a1a2e;
-  --border: #2a2a40;
-  --text: #c8c8d4;
-  --text-dim: #6a6a7a;
-  --accent: #7c5cfc;
-  --accent2: #4ecdc4;
-  --warn: #f4a742;
-  --danger: #e74c5e;
-  --success: #2ecc71;
-  --gradient: linear-gradient(135deg, #7c5cfc 0%, #4ecdc4 100%);
+  --bg: #06080d;
+  --surface: #0c0f16;
+  --surface2: #111620;
+  --border: #1a2030;
+  --text: #b8c4d8;
+  --text-dim: #556278;
+  --text-bright: #e0e8f4;
+  --accent: #00d4aa;
+  --accent2: #ffa940;
+  --warn: #ff6b3d;
+  --danger: #ff3860;
+  --success: #00d4aa;
+  --amber: #ffa940;
+  --cyan: #00d4aa;
+  --glow: 0 0 12px rgba(0,212,170,0.15);
 }
+@font-face { font-family: 'Mono'; src: local('JetBrains Mono'),local('Cascadia Code'),local('Consolas'); }
 * { margin:0; padding:0; box-sizing:border-box; }
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: 'Segoe UI', system-ui, sans-serif;
-  min-height: 100vh;
-  overflow-x: hidden;
+  font-family: 'Segoe UI',system-ui,sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
 }
 body::before {
-  content: '';
-  position: fixed; inset: 0;
+  content:''; position:fixed; inset:0;
   background:
-    radial-gradient(ellipse at 20% 20%, rgba(124,92,252,0.08) 0%, transparent 60%),
-    radial-gradient(ellipse at 80% 80%, rgba(78,205,196,0.06) 0%, transparent 60%),
-    radial-gradient(ellipse at 50% 50%, rgba(244,167,66,0.04) 0%, transparent 60%);
-  pointer-events: none; z-index: 0;
+    repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,212,170,0.008) 2px,rgba(0,212,170,0.008) 4px),
+    radial-gradient(ellipse at 30% 20%,rgba(0,212,170,0.04) 0%,transparent 60%),
+    radial-gradient(ellipse at 70% 70%,rgba(255,169,64,0.03) 0%,transparent 60%);
+  pointer-events:none; z-index:0;
 }
-.container { max-width:1440px; margin:0 auto; padding:2rem; position:relative; z-index:1; }
-.header { display:flex; align-items:center; justify-content:space-between; padding:1.5rem 0 2rem; border-bottom:1px solid var(--border); margin-bottom:2rem; }
+body::after {
+  content:''; position:fixed; inset:0;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none; z-index:0; opacity:0.5;
+}
+.container { max-width:1480px; margin:0 auto; padding:1.5rem 2rem; position:relative; z-index:1; }
+/* Header */
+.header { display:flex; align-items:center; justify-content:space-between; padding:1.2rem 0 1.5rem; border-bottom:1px solid rgba(0,212,170,0.12); margin-bottom:1.5rem; }
 .logo { display:flex; align-items:center; gap:1rem; }
-.logo-icon { width:48px; height:48px; background:var(--gradient); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.5rem; color:white; font-weight:700; }
-.logo h1 { font-family:Georgia,serif; font-size:1.6rem; font-weight:700; letter-spacing:0.05em; }
-.logo span { display:block; font-size:0.7rem; color:var(--text-dim); letter-spacing:0.1em; text-transform:uppercase; }
-.status-badge { display:flex; align-items:center; gap:0.5rem; padding:0.5rem 1rem; background:var(--surface2); border:1px solid var(--border); border-radius:8px; font-size:0.8rem; }
-.status-dot { width:8px; height:8px; border-radius:50%; background:var(--success); animation:pulse 2s infinite; }
-.status-dot.warn { background:var(--warn); }
-@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
-.grid { display:grid; gap:1.5rem; }
+.logo-icon {
+  width:44px; height:44px;
+  background:linear-gradient(135deg,var(--cyan) 0%,var(--amber) 100%);
+  clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Mono',monospace; font-size:1rem; color:#06080d; font-weight:900;
+}
+.logo h1 { font-size:1.3rem; font-weight:600; letter-spacing:0.12em; color:var(--text-bright); text-transform:uppercase; }
+.logo span { display:block; font-size:0.6rem; color:var(--cyan); letter-spacing:0.2em; text-transform:uppercase; font-family:'Mono',monospace; }
+.status-row { display:flex; align-items:center; gap:1.5rem; }
+.status-badge { display:flex; align-items:center; gap:0.5rem; padding:0.4rem 0.8rem; background:var(--surface2); border:1px solid rgba(0,212,170,0.15); font-size:0.7rem; font-family:'Mono',monospace; }
+.status-dot { width:6px; height:6px; border-radius:50%; background:var(--cyan); box-shadow:0 0 6px var(--cyan); animation:pulse 2s infinite; }
+.status-dot.warn { background:var(--amber); box-shadow:0 0 6px var(--amber); }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.score-badge { font-family:'Mono',monospace; font-size:0.9rem; color:var(--cyan); }
+.score-badge span { font-size:1.4rem; font-weight:700; }
+/* Grid */
+.grid { display:grid; gap:1rem; }
 .grid-2 { grid-template-columns:repeat(2,1fr); }
 .grid-3 { grid-template-columns:repeat(3,1fr); }
 .grid-2-3 { grid-template-columns:2fr 3fr; }
-@media(max-width:900px){ .grid-2,.grid-3,.grid-2-3{grid-template-columns:1fr} }
-.card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.5rem; transition:border-color 0.3s,transform 0.2s; }
-.card:hover { border-color:var(--accent); transform:translateY(-2px); }
-.card-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem; }
-.card-header h3 { font-size:0.85rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-dim); }
-.card-header .icon { font-size:1.2rem; }
-.gauge-ring { position:relative; width:120px; height:120px; margin:0 auto; }
-.gauge-ring svg { transform:rotate(-90deg); }
+@media(max-width:1000px){ .grid-2,.grid-3,.grid-2-3{grid-template-columns:1fr} }
+/* Cards */
+.card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  padding:1.2rem;
+  position:relative;
+  transition:border-color 0.3s;
+}
+.card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(0,212,170,0.3),transparent);
+  opacity:0; transition:opacity 0.3s;
+}
+.card:hover { border-color:rgba(0,212,170,0.3); }
+.card:hover::before { opacity:1; }
+.card-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:0.8rem; }
+.card-header h3 { font-size:0.7rem; text-transform:uppercase; letter-spacing:0.15em; color:var(--text-dim); font-family:'Mono',monospace; }
+.card-header .icon { font-size:0.9rem; opacity:0.6; }
+/* Gauge */
+.gauge-wrap { position:relative; width:100px; height:100px; margin:0 auto; }
+.gauge-wrap svg { transform:rotate(-90deg); }
 .gauge-value { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
-.gauge-value .number { font-size:2rem; font-weight:700; background:var(--gradient); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
-.gauge-value .label { font-size:0.7rem; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.1em; }
-.stat-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:0.75rem; }
-.stat-item { background:var(--surface2); border-radius:8px; padding:1rem; text-align:center; }
-.stat-value { font-size:1.5rem; font-weight:700; color:var(--accent2); }
-.stat-value.num { font-size:1.8rem; }
-.stat-label { font-size:0.7rem; color:var(--text-dim); margin-top:0.25rem; text-transform:uppercase; }
-.agent-bar { display:flex; flex-direction:column; gap:0.6rem; }
-.agent-row { display:flex; align-items:center; gap:0.75rem; }
-.agent-name { width:100px; font-size:0.75rem; color:var(--text-dim); flex-shrink:0; }
-.agent-progress { flex:1; height:6px; background:var(--surface2); border-radius:3px; overflow:hidden; }
-.agent-fill { height:100%; border-radius:3px; transition:width 0.6s ease; }
-.agent-count { width:30px; text-align:right; font-size:0.8rem; font-weight:600; }
-.timeline { display:flex; flex-direction:column; gap:0.75rem; max-height:340px; overflow-y:auto; }
-.timeline-item { display:flex; gap:0.75rem; padding:0.75rem; background:var(--surface2); border-radius:8px; border-left:3px solid var(--accent); }
-.timeline-item.severity-high { border-left-color:var(--danger); }
-.timeline-item.severity-new { border-left-color:var(--accent2); }
-.timeline-date { font-size:0.7rem; color:var(--text-dim); white-space:nowrap; padding-top:2px; }
-.timeline-content { font-size:0.8rem; line-height:1.4; }
-.quality-bars { display:flex; gap:0.5rem; align-items:flex-end; height:100px; }
-.quality-bar { flex:1; border-radius:4px 4px 0 0; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding-bottom:0.5rem; font-size:0.75rem; font-weight:600; }
-.quality-bar.s { background:linear-gradient(to top,#7c5cfc,#a78bfa); }
-.quality-bar.a { background:linear-gradient(to top,#4ecdc4,#6ee7de); }
-.quality-bar.b { background:linear-gradient(to top,#f4a742,#f8c471); }
-.quality-bar.c { background:linear-gradient(to top,#e74c5e,#f1948a); }
-.quality-bar.d { background:linear-gradient(to top,#6a6a7a,#8a8a9a); }
-.layers { display:flex; flex-direction:column; gap:0.4rem; }
-.layer-row { display:flex; align-items:center; gap:0.75rem; padding:0.5rem 0.75rem; background:var(--surface2); border-radius:6px; font-size:0.78rem; }
-.layer-num { width:24px; height:24px; background:var(--gradient); border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; font-weight:700; color:white; flex-shrink:0; }
-.layer-num.n9 { background:linear-gradient(135deg,#f4a742,#e74c5e); }
-.layer-status { margin-left:auto; font-size:0.7rem; padding:2px 8px; border-radius:4px; }
-.layer-status.active { background:rgba(46,204,113,0.15); color:var(--success); }
-.layer-status.warn { background:rgba(244,167,66,0.15); color:var(--warn); }
-.pipeline-flow { display:flex; flex-direction:column; gap:0.6rem; }
-.pipe-row { display:flex; align-items:center; gap:0.5rem; padding:0.4rem 0.7rem; background:var(--surface2); border-radius:6px; font-size:0.75rem; }
-.pipe-tag { padding:2px 6px; border-radius:4px; font-size:0.65rem; font-weight:700; flex-shrink:0; min-width:28px; text-align:center; }
-.pipe-tag.in { background:rgba(46,204,113,0.2); color:var(--success); }
-.pipe-tag.out { background:rgba(124,92,252,0.2); color:var(--accent); }
-.pipe-tag.wait { background:rgba(244,167,66,0.2); color:var(--warn); }
-.pipe-arrow { color:var(--text-dim); flex-shrink:0; font-size:0.6rem; }
+.gauge-value .n { font-family:'Mono',monospace; font-size:1.6rem; font-weight:700; color:var(--cyan); }
+.gauge-value .l { font-size:0.6rem; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.1em; }
+/* Stat Grid */
+.stat-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:0.5rem; }
+.stat-item { background:var(--surface2); border:1px solid var(--border); padding:0.7rem; text-align:center; }
+.stat-value { font-family:'Mono',monospace; font-size:1.3rem; font-weight:700; color:var(--cyan); }
+.stat-label { font-size:0.6rem; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.08em; margin-top:0.2rem; }
+/* Layers */
+.layers { display:flex; flex-direction:column; gap:0.3rem; }
+.layer-row { display:flex; align-items:center; gap:0.5rem; padding:0.35rem 0.5rem; background:var(--surface2); border:1px solid transparent; font-size:0.68rem; }
+.layer-row:hover { border-color:rgba(0,212,170,0.15); }
+.layer-num { width:20px; height:20px; background:linear-gradient(135deg,var(--cyan),var(--amber)); display:flex; align-items:center; justify-content:center; font-family:'Mono',monospace; font-size:0.6rem; color:#06080d; font-weight:700; flex-shrink:0; }
+.layer-num.n9 { background:linear-gradient(135deg,var(--warn),var(--danger)); }
+.layer-status { margin-left:auto; font-size:0.6rem; font-family:'Mono',monospace; padding:1px 6px; }
+.layer-status.active { background:rgba(0,212,170,0.1); color:var(--cyan); border:1px solid rgba(0,212,170,0.2); }
+.layer-status.warn { background:rgba(255,169,64,0.1); color:var(--amber); border:1px solid rgba(255,169,64,0.2); }
+/* Agent Bar */
+.agent-bar { display:flex; flex-direction:column; gap:0.45rem; }
+.agent-row { display:flex; align-items:center; gap:0.5rem; }
+.agent-name { width:90px; font-size:0.68rem; color:var(--text-dim); flex-shrink:0; font-family:'Mono',monospace; }
+.agent-progress { flex:1; height:4px; background:var(--surface2); overflow:hidden; }
+.agent-fill { height:100%; transition:width 0.6s ease; }
+.agent-count { width:24px; text-align:right; font-family:'Mono',monospace; font-size:0.7rem; color:var(--cyan); }
+/* Quality */
+.quality-bars { display:flex; gap:0.4rem; align-items:flex-end; height:80px; }
+.quality-bar { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding-bottom:0.3rem; font-family:'Mono',monospace; font-size:0.65rem; font-weight:600; }
+.quality-bar.s { background:linear-gradient(to top,var(--cyan),rgba(0,212,170,0.4)); }
+.quality-bar.a { background:linear-gradient(to top,#00b894,rgba(0,184,148,0.4)); }
+.quality-bar.b { background:linear-gradient(to top,var(--amber),rgba(255,169,64,0.4)); }
+.quality-bar.c { background:linear-gradient(to top,var(--warn),rgba(255,107,61,0.4)); }
+.quality-bar.d { background:linear-gradient(to top,var(--danger),rgba(255,56,96,0.4)); }
+/* Architecture Boxes */
+.arch-row { display:flex; gap:0.5rem; margin-bottom:0.5rem; }
+.arch-box { flex:1; padding:0.6rem; border:1px solid var(--border); text-align:center; font-size:0.62rem; }
+.arch-box.l1 { background:rgba(0,212,170,0.04); border-color:rgba(0,212,170,0.2); }
+.arch-box.l2 { background:rgba(0,212,170,0.06); border-color:rgba(0,212,170,0.2); }
+.arch-box.l3 { background:rgba(255,169,64,0.04); border-color:rgba(255,169,64,0.2); }
+.arch-box h4 { font-size:0.7rem; margin-bottom:0.15rem; font-family:'Mono',monospace; text-transform:uppercase; letter-spacing:0.05em; }
+/* Pipeline */
+.pipe-row { display:flex; align-items:center; gap:0.4rem; padding:0.3rem 0.5rem; background:var(--surface2); border:1px solid transparent; font-size:0.68rem; }
+.pipe-row:hover { border-color:rgba(0,212,170,0.12); }
+.pipe-tag { padding:1px 5px; font-family:'Mono',monospace; font-size:0.6rem; font-weight:700; flex-shrink:0; }
+.pipe-tag.in { background:rgba(0,212,170,0.1); color:var(--cyan); }
+.pipe-tag.out { background:rgba(0,212,170,0.06); color:var(--cyan); }
+.pipe-tag.wait { background:rgba(255,169,64,0.1); color:var(--amber); }
+.pipe-arrow { color:var(--text-dim); font-size:0.55rem; }
 .pipe-desc { flex:1; }
-.arch-row { display:flex; gap:0.75rem; margin-bottom:0.75rem; }
-.arch-box { flex:1; padding:0.75rem; border-radius:8px; text-align:center; font-size:0.7rem; }
-.arch-box.l1 { background:rgba(78,205,196,0.1); border:1px solid rgba(78,205,196,0.3); }
-.arch-box.l2 { background:rgba(124,92,252,0.1); border:1px solid rgba(124,92,252,0.3); }
-.arch-box.l3 { background:rgba(244,167,66,0.1); border:1px solid rgba(244,167,66,0.3); }
-.arch-box h4 { font-size:0.8rem; margin-bottom:0.25rem; }
-.arch-box .arch-stat { font-size:0.9rem; font-weight:700; margin:0.25rem 0; }
-.arch-box .arch-sys { font-size:0.65rem; color:var(--text-dim); }
-.protocol-badge { display:inline-block; padding:2px 6px; border-radius:3px; font-size:0.6rem; font-weight:700; margin:0 2px; }
-.protocol-badge.first { background:rgba(46,204,113,0.2); color:var(--success); }
-.protocol-badge.second { background:rgba(244,167,66,0.2); color:var(--warn); }
-.protocol-badge.third { background:rgba(231,76,94,0.2); color:var(--danger); }
-.footer { margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--border); text-align:center; font-size:0.7rem; color:var(--text-dim); }
-.footer code { color:var(--accent2); background:var(--surface2); padding:2px 6px; border-radius:3px; }
-::-webkit-scrollbar { width:6px; }
+/* Timeline */
+.timeline { display:flex; flex-direction:column; gap:0.5rem; max-height:300px; overflow-y:auto; }
+.timeline-item { display:flex; gap:0.5rem; padding:0.5rem 0.6rem; background:var(--surface2); border:1px solid var(--border); font-size:0.7rem; border-left:2px solid var(--cyan); }
+.timeline-item.severity-high { border-left-color:var(--danger); }
+.timeline-item.severity-new { border-left-color:var(--amber); background:rgba(255,169,64,0.03); }
+.timeline-date { font-size:0.6rem; color:var(--text-dim); white-space:nowrap; font-family:'Mono',monospace; }
+/* Pending Items */
+.pending-item { display:flex; align-items:center; gap:0.5rem; padding:0.5rem 0.6rem; border:1px solid var(--border); font-size:0.7rem; border-left:2px solid transparent; }
+.pending-item.p0 { background:rgba(255,56,96,0.04); border-left-color:var(--danger); }
+.pending-item.p1 { background:rgba(255,169,64,0.03); border-left-color:var(--amber); }
+.pending-item.p2 { background:rgba(0,212,170,0.03); border-left-color:var(--cyan); }
+.pending-tag { font-family:'Mono',monospace; font-size:0.6rem; font-weight:700; min-width:22px; }
+.pending-score { font-family:'Mono',monospace; font-size:0.7rem; color:var(--cyan); white-space:nowrap; }
+/* Skills */
+.skill-row { display:flex; align-items:center; gap:0.4rem; padding:0.25rem 0.4rem; font-size:0.65rem; border:1px solid transparent; }
+.skill-row:hover { border-color:rgba(0,212,170,0.1); background:var(--surface2); }
+.skill-new { background:rgba(0,212,170,0.03); }
+/* Protocol Badge */
+.protocol-badge { padding:1px 4px; font-family:'Mono',monospace; font-size:0.55rem; font-weight:700; }
+.protocol-badge.first { background:rgba(0,212,170,0.12); color:var(--cyan); }
+.protocol-badge.second { background:rgba(255,169,64,0.12); color:var(--amber); }
+.protocol-badge.third { background:rgba(255,56,96,0.12); color:var(--danger); }
+/* Footer */
+.footer { margin-top:1.5rem; padding-top:1rem; border-top:1px solid rgba(0,212,170,0.08); text-align:center; font-family:'Mono',monospace; font-size:0.6rem; color:var(--text-dim); }
+.footer span { color:var(--cyan); }
+/* Scrollbar */
+::-webkit-scrollbar { width:4px; }
 ::-webkit-scrollbar-track { background:var(--surface); }
-::-webkit-scrollbar-thumb { background:var(--border); border-radius:3px; }
-@keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
-.card { animation:fadeIn 0.5s ease forwards; }
-.card:nth-child(2){animation-delay:0.1s} .card:nth-child(3){animation-delay:0.2s} .card:nth-child(4){animation-delay:0.3s}
+::-webkit-scrollbar-thumb { background:rgba(0,212,170,0.2); }
+/* Animations */
+@keyframes fadeUp { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+.card { animation:fadeUp 0.4s ease forwards; }
+.card:nth-child(2){animation-delay:0.06s}.card:nth-child(3){animation-delay:0.12s}.card:nth-child(4){animation-delay:0.18s}
 </style>
 </head>
 <body>
@@ -129,138 +181,97 @@ body::before {
     <div class="logo-icon">天</div>
     <div>
       <h1>天团记忆中枢</h1>
-      <span>Tiantuan Memory Command v3.0 · Score 87/100</span>
+      <span>TIANTUAN · COMMAND CENTER v3.0</span>
     </div>
   </div>
-  <div class="status-badge">
-    <div class="status-dot warn"></div>
-    <span>P3 待VPN拉取镜像</span>
+  <div class="status-row">
+    <div class="status-badge"><div class="status-dot warn"></div><span>SYS: DEGRADED</span></div>
+    <div class="status-badge"><div class="status-dot"></div><span>P1-P2: ONLINE</span></div>
+    <div class="score-badge">SCORE <span>87</span>/100</div>
   </div>
 </header>
 
 <!-- Row 1: Health + Stats + Layers -->
-<div class="grid grid-3" style="margin-bottom:1.5rem">
+<div class="grid grid-3" style="margin-bottom:1rem">
   <div class="card" style="text-align:center">
-    <div class="card-header"><h3>系统健康度</h3><span class="icon">📊</span></div>
-    <div class="gauge-ring">
-      <svg width="120" height="120" viewBox="0 0 120 120">
-        <circle cx="60" cy="60" r="52" fill="none" stroke="var(--surface2)" stroke-width="8"/>
-        <circle cx="60" cy="60" r="52" fill="none" stroke="url(#g)" stroke-width="8" stroke-dasharray="326.7" stroke-dashoffset="42" stroke-linecap="round"/>
-        <defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#7c5cfc"/><stop offset="100%" stop-color="#4ecdc4"/></linearGradient></defs>
+    <div class="card-header"><h3>SYS.HEALTH</h3><span class="icon">◉</span></div>
+    <div class="gauge-wrap">
+      <svg width="100" height="100" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="42" fill="none" stroke="var(--surface2)" stroke-width="5"/>
+        <circle cx="50" cy="50" r="42" fill="none" stroke="url(#gg)" stroke-width="5" stroke-dasharray="263.9" stroke-dashoffset="34" stroke-linecap="round"/>
+        <defs><linearGradient id="gg" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#00d4aa"/><stop offset="100%" stop-color="#ffa940"/></linearGradient></defs>
       </svg>
-      <div class="gauge-value"><div class="number">87</div><div class="label">/ 100</div></div>
+      <div class="gauge-value"><div class="n">87</div><div class="l">/ 100</div></div>
     </div>
   </div>
   <div class="card">
-    <div class="card-header"><h3>核心指标</h3><span class="icon">📈</span></div>
+    <div class="card-header"><h3>CORE.METRICS</h3><span class="icon">▣</span></div>
     <div class="stat-grid">
-      <div class="stat-item"><div class="stat-value">163</div><div class="stat-label">Hindsight 记忆</div></div>
-      <div class="stat-item"><div class="stat-value">7</div><div class="stat-label">活跃 Agent</div></div>
-      <div class="stat-item"><div class="stat-value">95%</div><div class="stat-label">记忆归属率</div></div>
-      <div class="stat-item"><div class="stat-value num">6</div><div class="stat-label">知识管道</div></div>
+      <div class="stat-item"><div class="stat-value">163</div><div class="stat-label">MEMORIES</div></div>
+      <div class="stat-item"><div class="stat-value">7</div><div class="stat-label">AGENTS</div></div>
+      <div class="stat-item"><div class="stat-value">95%</div><div class="stat-label">ATTRIBUTION</div></div>
+      <div class="stat-item"><div class="stat-value">6</div><div class="stat-label">PIPELINES</div></div>
     </div>
   </div>
   <div class="card">
-    <div class="card-header"><h3>记忆体系 (9层)</h3><span class="icon">🏗️</span></div>
+    <div class="card-header"><h3>MEM.LAYERS [9]</h3><span class="icon">⊞</span></div>
     <div class="layers">
-      <div class="layer-row"><span class="layer-num">1</span>CodeBuddy Native<span class="layer-status active">14条</span></div>
-      <div class="layer-row"><span class="layer-num">2</span>Hindsight Cloud<span class="layer-status active">163条</span></div>
-      <div class="layer-row"><span class="layer-num">3</span>Obsidian 地面真相<span class="layer-status active">12504+</span></div>
-      <div class="layer-row"><span class="layer-num">4</span>Hermes 基础设施<span class="layer-status active">69文件</span></div>
-      <div class="layer-row"><span class="layer-num">5</span>GitHub 版本控制<span class="layer-status active">v3.0</span></div>
-      <div class="layer-row"><span class="layer-num">6</span>执行纪律 Hook<span class="layer-status active">4/4</span></div>
-      <div class="layer-row"><span class="layer-num">7</span>审查引擎 v2.0<span class="layer-status active">5红线</span></div>
-      <div class="layer-row"><span class="layer-num">8</span>记忆增强引擎<span class="layer-status active">v1.0</span></div>
-      <div class="layer-row"><span class="layer-num n9">9</span>知识多向管道<span class="layer-status active">P1-P6</span></div>
+      <div class="layer-row"><span class="layer-num">1</span>CodeBuddy Native<span class="layer-status active">14</span></div>
+      <div class="layer-row"><span class="layer-num">2</span>Hindsight Cloud<span class="layer-status active">163</span></div>
+      <div class="layer-row"><span class="layer-num">3</span>Obsidian Ground<span class="layer-status active">12K+</span></div>
+      <div class="layer-row"><span class="layer-num">4</span>Hermes Engine<span class="layer-status active">69F</span></div>
+      <div class="layer-row"><span class="layer-num">5</span>GitHub v3.0<span class="layer-status active">ON</span></div>
+      <div class="layer-row"><span class="layer-num">6</span>Hook System<span class="layer-status active">4/4</span></div>
+      <div class="layer-row"><span class="layer-num">7</span>Review Engine<span class="layer-status active">5RL</span></div>
+      <div class="layer-row"><span class="layer-num">8</span>Memory AI<span class="layer-status active">v1.0</span></div>
+      <div class="layer-row"><span class="layer-num n9">9</span>Knowledge Pipe<span class="layer-status active">P1-6</span></div>
     </div>
   </div>
 </div>
 
-<!-- Row 2: Three-Layer Architecture + Pipeline Status -->
-<div class="grid grid-2" style="margin-bottom:1.5rem">
+<!-- Row 2: Architecture + Pipelines -->
+<div class="grid grid-2-3" style="margin-bottom:1rem">
   <div class="card">
-    <div class="card-header"><h3>知识三层架构 v3.0</h3><span class="icon">🔗</span></div>
+    <div class="card-header"><h3>ARCH.TRI-LAYER v3.0</h3><span class="icon">◈</span></div>
     <div class="arch-row">
-      <div class="arch-box l1">
-        <h4 style="color:var(--accent2)">📥 输入层</h4>
-        <div class="arch-stat" style="color:var(--accent2)">Open Notebook</div>
-        <div class="arch-sys">Docker:5055 · DeepSeek V3</div>
-        <div class="arch-sys">PDF/视频/网页摄入</div>
-      </div>
-      <div class="arch-box l2">
-        <h4 style="color:var(--accent)">🧠 决策层</h4>
-        <div class="arch-stat" style="color:var(--accent)">Hindsight</div>
-        <div class="arch-sys">BenyAI Bank · MCP</div>
-        <div class="arch-sys">语义搜索+审核</div>
-      </div>
-      <div class="arch-box l3">
-        <h4 style="color:var(--warn)">💾 归档层</h4>
-        <div class="arch-stat" style="color:var(--warn)">Obsidian</div>
-        <div class="arch-sys">12504+ MD · @OB</div>
-        <div class="arch-sys">地面真相 · claude-skill</div>
-      </div>
+      <div class="arch-box l1"><h4 style="color:var(--cyan)">[INPUT]</h4><div style="color:var(--cyan);font-family:'Mono',monospace;font-size:0.9rem;margin:0.2rem 0;font-weight:700">Open NB</div><div style="color:var(--text-dim);font-size:0.55rem">Docker:5055</div></div>
+      <div class="arch-box l2"><h4 style="color:var(--cyan)">[DECIDE]</h4><div style="color:var(--cyan);font-family:'Mono',monospace;font-size:0.9rem;margin:0.2rem 0;font-weight:700">Hindsight</div><div style="color:var(--text-dim);font-size:0.55rem">BenyAI Bank</div></div>
+      <div class="arch-box l3"><h4 style="color:var(--amber)">[ARCHIVE]</h4><div style="color:var(--amber);font-family:'Mono',monospace;font-size:0.9rem;margin:0.2rem 0;font-weight:700">Obsidian</div><div style="color:var(--text-dim);font-size:0.55rem">@OB · claude-skill</div></div>
     </div>
-    <div style="font-size:0.7rem;color:var(--text-dim);text-align:center;margin-top:0.5rem">
-      <span class="protocol-badge first">先查</span> Hindsight
-      <span style="margin:0 4px">→</span>
-      <span class="protocol-badge second">再引</span> Obsidian
-      <span style="margin:0 4px">→</span>
-      <span class="protocol-badge third">后补</span> Notebook
-      <span style="margin:0 4px">→</span> 回写双归档
+    <div style="text-align:center;font-size:0.6rem;margin-top:0.3rem;font-family:'Mono',monospace">
+      <span class="protocol-badge first">CHECK</span>→Hindsight <span style="color:var(--text-dim)">|</span>
+      <span class="protocol-badge second">REF</span>→Obsidian <span style="color:var(--text-dim)">|</span>
+      <span class="protocol-badge third">FETCH</span>→Notebook <span style="color:var(--text-dim)">|</span>
+      WRITE→Dual Archive
     </div>
   </div>
-
   <div class="card">
-    <div class="card-header"><h3>知识管道状态 (P1-P6)</h3><span class="icon">🔄</span></div>
-    <div class="pipeline-flow">
-      <div class="pipe-row">
-        <span class="pipe-tag in">P1</span><span class="pipe-arrow">→</span>
-        <span class="pipe-desc">Hindsight → 任务 (先查记忆)</span>
-        <span style="color:var(--success);font-size:0.7rem">✅ 已测</span>
-      </div>
-      <div class="pipe-row">
-        <span class="pipe-tag in">P2</span><span class="pipe-arrow">→</span>
-        <span class="pipe-desc">Obsidian → 任务 (再查文档)</span>
-        <span style="color:var(--success);font-size:0.7rem">✅ ripgrep</span>
-      </div>
-      <div class="pipe-row">
-        <span class="pipe-tag wait">P3</span><span class="pipe-arrow">→</span>
-        <span class="pipe-desc">Notebook → 任务 (最后进货)</span>
-        <span style="color:var(--warn);font-size:0.7rem">⏳ 待Docker</span>
-      </div>
-      <div class="pipe-row">
-        <span class="pipe-tag out">P4</span><span class="pipe-arrow">→</span>
-        <span class="pipe-desc">Notebook → Hindsight (发现存记忆)</span>
-        <span style="color:var(--accent);font-size:0.7rem">⚡ 代码就绪</span>
-      </div>
-      <div class="pipe-row">
-        <span class="pipe-tag out">P5</span><span class="pipe-arrow">→</span>
-        <span class="pipe-desc">Notebook → Obsidian (笔记归档)</span>
-        <span style="color:var(--accent);font-size:0.7rem">⚡ 代码就绪</span>
-      </div>
-      <div class="pipe-row">
-        <span class="pipe-tag out">P6</span><span class="pipe-arrow">→</span>
-        <span class="pipe-desc">Hindsight → Obsidian (每日同步)</span>
-        <span style="color:var(--accent);font-size:0.7rem">⚡ sync.py</span>
-      </div>
+    <div class="card-header"><h3>PIPE.STATUS [P1-P6]</h3><span class="icon">⇄</span></div>
+    <div style="display:flex;flex-direction:column;gap:0.3rem">
+      <div class="pipe-row"><span class="pipe-tag in">P1</span><span class="pipe-arrow">→</span><span class="pipe-desc">Hindsight → Task</span><span style="font-family:'Mono',monospace;font-size:0.6rem;color:var(--cyan)">ONLINE</span></div>
+      <div class="pipe-row"><span class="pipe-tag in">P2</span><span class="pipe-arrow">→</span><span class="pipe-desc">Obsidian → Task</span><span style="font-family:'Mono',monospace;font-size:0.6rem;color:var(--cyan)">ONLINE</span></div>
+      <div class="pipe-row"><span class="pipe-tag wait">P3</span><span class="pipe-arrow">→</span><span class="pipe-desc">Notebook → Task</span><span style="font-family:'Mono',monospace;font-size:0.6rem;color:var(--amber)">VPN</span></div>
+      <div class="pipe-row"><span class="pipe-tag out">P4</span><span class="pipe-arrow">→</span><span class="pipe-desc">Notebook → Hindsight</span><span style="font-family:'Mono',monospace;font-size:0.6rem;color:var(--cyan)">READY</span></div>
+      <div class="pipe-row"><span class="pipe-tag out">P5</span><span class="pipe-arrow">→</span><span class="pipe-desc">Notebook → Obsidian</span><span style="font-family:'Mono',monospace;font-size:0.6rem;color:var(--cyan)">READY</span></div>
+      <div class="pipe-row"><span class="pipe-tag out">P6</span><span class="pipe-arrow">→</span><span class="pipe-desc">Hindsight → Obsidian</span><span style="font-family:'Mono',monospace;font-size:0.6rem;color:var(--cyan)">SYNC</span></div>
     </div>
   </div>
 </div>
 
-<!-- Row 3: Agent Activity + Quality -->
-<div class="grid grid-2" style="margin-bottom:1.5rem">
+<!-- Row 3: Agent + Quality -->
+<div class="grid grid-2" style="margin-bottom:1rem">
   <div class="card">
-    <div class="card-header"><h3>Agent 记忆分布</h3><span class="icon">👥</span></div>
+    <div class="card-header"><h3>AGENT.DISTRIBUTION</h3><span class="icon">◫</span></div>
     <div class="agent-bar">
-      <div class="agent-row"><span class="agent-name">HermesAgent</span><div class="agent-progress"><div class="agent-fill" style="width:100%;background:var(--accent)"></div></div><span class="agent-count">35</span></div>
-      <div class="agent-row"><span class="agent-name">BenyAgent</span><div class="agent-progress"><div class="agent-fill" style="width:37%;background:var(--accent2)"></div></div><span class="agent-count">13</span></div>
-      <div class="agent-row"><span class="agent-name">HYDAgent</span><div class="agent-progress"><div class="agent-fill" style="width:26%;background:var(--warn)"></div></div><span class="agent-count">9</span></div>
-      <div class="agent-row"><span class="agent-name">ContentAgent</span><div class="agent-progress"><div class="agent-fill" style="width:23%;background:var(--danger)"></div></div><span class="agent-count">8</span></div>
-      <div class="agent-row"><span class="agent-name">GLOagent</span><div class="agent-progress"><div class="agent-fill" style="width:14%;background:#a78bfa"></div></div><span class="agent-count">5</span></div>
+      <div class="agent-row"><span class="agent-name">Hermes</span><div class="agent-progress"><div class="agent-fill" style="width:100%;background:var(--cyan)"></div></div><span class="agent-count">35</span></div>
+      <div class="agent-row"><span class="agent-name">Beny</span><div class="agent-progress"><div class="agent-fill" style="width:37%;background:rgba(0,212,170,0.6)"></div></div><span class="agent-count">13</span></div>
+      <div class="agent-row"><span class="agent-name">HYD</span><div class="agent-progress"><div class="agent-fill" style="width:26%;background:var(--amber)"></div></div><span class="agent-count">9</span></div>
+      <div class="agent-row"><span class="agent-name">Content</span><div class="agent-progress"><div class="agent-fill" style="width:23%;background:var(--warn)"></div></div><span class="agent-count">8</span></div>
+      <div class="agent-row"><span class="agent-name">GLO</span><div class="agent-progress"><div class="agent-fill" style="width:14%;background:var(--danger)"></div></div><span class="agent-count">5</span></div>
     </div>
   </div>
   <div class="card">
-    <div class="card-header"><h3>记忆质量分布</h3><span class="icon">⭐</span></div>
+    <div class="card-header"><h3>QUALITY.DIST</h3><span class="icon">◆</span></div>
     <div class="quality-bars">
       <div class="quality-bar s" style="height:0%"><span>0</span></div>
       <div class="quality-bar a" style="height:8%"><span>2</span></div>
@@ -268,129 +279,93 @@ body::before {
       <div class="quality-bar c" style="height:100%"><span>25</span></div>
       <div class="quality-bar d" style="height:24%"><span>6</span></div>
     </div>
-    <div style="display:flex;justify-content:space-around;margin-top:0.5rem;font-size:0.7rem;color:var(--text-dim)">
-      <span>S (90+)</span><span>A (75+)</span><span>B (60+)</span><span>C (40+)</span><span>D (<40)</span>
+    <div style="display:flex;justify-content:space-around;margin-top:0.3rem;font-family:'Mono',monospace;font-size:0.55rem;color:var(--text-dim)">
+      <span>S:90+</span><span>A:75+</span><span>B:60+</span><span>C:40+</span><span>D:<40</span>
     </div>
   </div>
 </div>
 
-<!-- Row 4: Timeline + Pending Items + Skills -->
-<div class="grid grid-2-3" style="margin-bottom:1.5rem">
+<!-- Row 4: Pending + Timeline -->
+<div class="grid grid-2-3" style="margin-bottom:1rem">
   <div class="card">
-    <div class="card-header"><h3>最近决策 & 事件</h3><span class="icon">⏱️</span></div>
+    <div class="card-header"><h3>MISSION.SPRINT → 100</h3><span class="icon">◎</span></div>
+    <div style="display:flex;flex-direction:column;gap:0.4rem">
+      <div class="pending-item p0">
+        <span class="pending-tag" style="color:var(--danger)">P0</span>
+        <span style="flex:1"><b>Open Notebook</b><br><span style="color:var(--text-dim);font-size:0.6rem">VPN → docker compose up -d</span></span>
+        <span class="pending-score">+5 →92</span>
+      </div>
+      <div class="pending-item p1">
+        <span class="pending-tag" style="color:var(--amber)">P1</span>
+        <span style="flex:1"><b>GitHub Auth</b><br><span style="color:var(--text-dim);font-size:0.6rem">PAT Token → hermes repo</span></span>
+        <span class="pending-score">+2 →94</span>
+      </div>
+      <div class="pending-item p2">
+        <span class="pending-tag" style="color:var(--cyan)">P2</span>
+        <span style="flex:1"><b>Hook Live Test</b><br><span style="color:var(--text-dim);font-size:0.6rem">Next session auto-trigger</span></span>
+        <span class="pending-score">+3 →95</span>
+      </div>
+      <div class="pending-item p2">
+        <span class="pending-tag" style="color:var(--cyan)">P2</span>
+        <span style="flex:1"><b>Quality + Experience</b><br><span style="color:var(--text-dim);font-size:0.6rem">Hermes reflect · multi-session</span></span>
+        <span class="pending-score">+5 →100</span>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header"><h3>EVENT.LOG</h3><span class="icon">◷</span></div>
     <div class="timeline">
-      <div class="timeline-item severity-new">
-        <span class="timeline-date">05-12</span>
-        <span class="timeline-content">知识多向管道 v3.0 — P1-P6六管道打通 + Open Notebook就绪</span>
-      </div>
-      <div class="timeline-item severity-new">
-        <span class="timeline-date">05-12</span>
-        <span class="timeline-content">审查引擎 v2.0 — requesting-code-review + 5红线 + Cold-Context</span>
-      </div>
-      <div class="timeline-item">
-        <span class="timeline-date">05-12</span>
-        <span class="timeline-content">G8-G12 质量引擎 — Context同步 + 冲突检测 + GitHub + 仪表盘</span>
-      </div>
-      <div class="timeline-item">
-        <span class="timeline-date">05-12</span>
-        <span class="timeline-content">G1-G7 审计补强 — 95%归属 + Hook测试 + 衰减 + 质量评分</span>
-      </div>
-      <div class="timeline-item">
-        <span class="timeline-date">05-12</span>
-        <span class="timeline-content">执行纪律 v2.1 — 4 Hooks x 6 Rules 自动化强制执行</span>
-      </div>
-      <div class="timeline-item">
-        <span class="timeline-date">05-12</span>
-        <span class="timeline-content">记忆增强 v1.0 — 渐进注入 + AI压缩 + 自动捕获</span>
-      </div>
-      <div class="timeline-item">
-        <span class="timeline-date">05-09</span>
-        <span class="timeline-content">Beny终审 HYD V1.0 开发准则 — 8条核心决策通过</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="card-header"><h3>后续完善事项 — 冲刺100分</h3><span class="icon">🎯</span></div>
-    <div style="display:flex;flex-direction:column;gap:0.5rem;font-size:0.75rem">
-      <!-- Item 1: Beny Action -->
-      <div style="display:flex;align-items:center;gap:0.6rem;padding:0.6rem 0.7rem;background:rgba(231,76,94,0.08);border-radius:6px;border-left:3px solid var(--danger)">
-        <span style="font-weight:700;color:var(--danger);min-width:28px">🔴 P0</span>
-        <span style="flex:1"><b>启动 Open Notebook</b><br><span style="color:var(--text-dim);font-size:0.7rem">开VPN → cd E:\BenyHYD\open-notebook → docker compose up -d</span></span>
-        <span style="color:var(--accent2);font-weight:700;font-size:0.8rem;white-space:nowrap">+5分 →92</span>
-      </div>
-      <!-- Item 2: Beny Action -->
-      <div style="display:flex;align-items:center;gap:0.6rem;padding:0.6rem 0.7rem;background:rgba(244,167,66,0.08);border-radius:6px;border-left:3px solid var(--warn)">
-        <span style="font-weight:700;color:var(--warn);min-width:28px">🟡 P1</span>
-        <span style="flex:1"><b>GitHub Token 认证</b><br><span style="color:var(--text-dim);font-size:0.7rem">Settings → Developer Settings → PAT → 填入 hermes repo</span></span>
-        <span style="color:var(--accent2);font-weight:700;font-size:0.8rem;white-space:nowrap">+2→94</span>
-      </div>
-      <!-- Item 3: Auto -->
-      <div style="display:flex;align-items:center;gap:0.6rem;padding:0.6rem 0.7rem;background:rgba(46,204,113,0.06);border-radius:6px;border-left:3px solid var(--success)">
-        <span style="font-weight:700;color:var(--success);min-width:28px">🟢 自动</span>
-        <span style="flex:1"><b>Hook 系统实测生效</b><br><span style="color:var(--text-dim);font-size:0.7rem">下次 CodeBuddy 会话启动 → 4个Hook自动触发</span></span>
-        <span style="color:var(--accent2);font-weight:700;font-size:0.8rem;white-space:nowrap">+3→95</span>
-      </div>
-      <!-- Item 4: Auto -->
-      <div style="display:flex;align-items:center;gap:0.6rem;padding:0.6rem 0.7rem;background:rgba(46,204,113,0.06);border-radius:6px;border-left:3px solid var(--success)">
-        <span style="font-weight:700;color:var(--success);min-width:28px">🟢 自动</span>
-        <span style="flex:1"><b>记忆质量提升 Experience 比率</b><br><span style="color:var(--text-dim);font-size:0.7rem">HermesAgent 自动反思 + 多轮会话积累 → 持续上升</span></span>
-        <span style="color:var(--accent2);font-weight:700;font-size:0.8rem;white-space:nowrap">+3→100</span>
-      </div>
-    </div>
-    <div style="margin-top:0.6rem;padding-top:0.6rem;border-top:1px solid var(--border);display:flex;gap:0.5rem;font-size:0.7rem">
-      <span style="color:var(--danger)">🔴 需Beny</span>
-      <span style="color:var(--warn)">🟡 需Beny</span>
-      <span style="color:var(--success)">🟢 自动完成</span>
-      <span style="color:var(--text-dim);margin-left:auto">当前87 → 目标100</span>
+      <div class="timeline-item severity-new"><span class="timeline-date">05-12</span><span>黄金三角 — Grafana+ECharts+ThingJS 技术选型</span></div>
+      <div class="timeline-item severity-new"><span class="timeline-date">05-12</span><span>Phase 0 前端四件套 — 11 Skills 全部就位</span></div>
+      <div class="timeline-item"><span class="timeline-date">05-12</span><span>知识管道 v3.0 — P1-P6 多向闭环</span></div>
+      <div class="timeline-item"><span class="timeline-date">05-12</span><span>审查引擎 v2.0 — 5红线 + Cold-Context</span></div>
+      <div class="timeline-item"><span class="timeline-date">05-12</span><span>G1-G12 审计全完成 — 95%归属率</span></div>
+      <div class="timeline-item"><span class="timeline-date">05-12</span><span>执行纪律 v2.1 — 4 Hooks x 6 Rules</span></div>
+      <div class="timeline-item severity-high"><span class="timeline-date">05-09</span><span>Beny终审 HYD V1.0 — 8条核心决策</span></div>
     </div>
   </div>
 </div>
 
-<!-- Row 5: Skills + Module Stats -->
-<div class="grid grid-2">
+<!-- Row 5: Skills + Modules -->
+<div class="grid grid-2" style="margin-bottom:1rem">
   <div class="card">
-    <div class="card-header"><h3>已加载技能 & 待机</h3><span class="icon">🧰</span></div>
-    <div class="pipeline-flow">
-      <div class="pipe-row"><span class="pipe-tag in">✅</span><span class="pipe-desc">requesting-code-review (Superpowers 138K⭐)</span></div>
-      <div class="pipe-row"><span class="pipe-tag in">✅</span><span class="pipe-desc">claude-obsidian-skill (@OB Smart Librarian)</span></div>
-      <div class="pipe-row"><span class="pipe-tag in">✅</span><span class="pipe-desc">mcp-builder (Anthropic 官方 131K⭐)</span></div>
-      <div class="pipe-row"><span class="pipe-tag in">✅</span><span class="pipe-desc">obsidian-agent (@OB 基础能力)</span></div>
-      <div class="pipe-row"><span class="pipe-tag in">✅</span><span class="pipe-desc">frontend-design (仪表盘 + UI)</span></div>
-      <div class="pipe-row"><span class="pipe-tag in">✅</span><span class="pipe-desc">planning-with-files-zh (文件规划)</span></div>
-      <div class="pipe-row" style="background:rgba(46,204,113,0.06)"><span class="pipe-tag in">🆕</span><span class="pipe-desc"><b>ui-ux-pro-max</b> (67风格+161配色+25图表)</span></div>
-      <div class="pipe-row" style="background:rgba(46,204,113,0.06)"><span class="pipe-tag in">🆕</span><span class="pipe-desc"><b>Impeccable</b> (23命令+27反模式+5维审计)</span></div>
-      <div class="pipe-row" style="background:rgba(46,204,113,0.06)"><span class="pipe-tag in">🆕</span><span class="pipe-desc"><b>Taste-skill</b> (12风格+反slop+品牌套件)</span></div>
-      <div class="pipe-row" style="background:rgba(46,204,113,0.06)"><span class="pipe-tag in">🆕</span><span class="pipe-desc"><b>awesome-design-md</b> (50+大厂设计规范)</span></div>
-      <div class="pipe-row" style="opacity:0.5"><span class="pipe-tag wait">⏸</span><span class="pipe-desc">React Best Practices (Vercel) — 待React项目</span></div>
+    <div class="card-header"><h3>SKILL.REGISTRY [11]</h3><span class="icon">◉</span></div>
+    <div style="display:flex;flex-direction:column;gap:0.15rem">
+      <div class="skill-row"><span style="color:var(--cyan);font-family:'Mono',monospace;font-size:0.6rem;width:16px">●</span><span>requesting-code-review</span><span style="color:var(--text-dim);font-size:0.55rem;margin-left:auto">Superpowers</span></div>
+      <div class="skill-row"><span style="color:var(--cyan);font-family:'Mono',monospace;font-size:0.6rem;width:16px">●</span><span>claude-obsidian</span><span style="color:var(--text-dim);font-size:0.55rem;margin-left:auto">@OB Smart Lib</span></div>
+      <div class="skill-row"><span style="color:var(--cyan);font-family:'Mono',monospace;font-size:0.6rem;width:16px">●</span><span>mcp-builder</span><span style="color:var(--text-dim);font-size:0.55rem;margin-left:auto">Anthropic</span></div>
+      <div class="skill-row"><span style="color:var(--cyan);font-family:'Mono',monospace;font-size:0.6rem;width:16px">●</span><span>obsidian-agent</span><span style="color:var(--text-dim);font-size:0.55rem;margin-left:auto">@OB Base</span></div>
+      <div class="skill-row"><span style="color:var(--cyan);font-family:'Mono',monospace;font-size:0.6rem;width:16px">●</span><span>frontend-design</span><span style="color:var(--text-dim);font-size:0.55rem;margin-left:auto">Dashboard</span></div>
+      <div class="skill-row"><span style="color:var(--cyan);font-family:'Mono',monospace;font-size:0.6rem;width:16px">●</span><span>planning-with-files</span><span style="color:var(--text-dim);font-size:0.55rem;margin-left:auto">File Plan</span></div>
+      <div class="skill-row skill-new"><span style="color:var(--amber);font-family:'Mono',monospace;font-size:0.6rem;width:16px">◆</span><span>ui-ux-pro-max</span><span style="color:var(--text-dim);font-size:0.55rem;margin-left:auto">67 Styles</span></div>
+      <div class="skill-row skill-new"><span style="color:var(--amber);font-family:'Mono',monospace;font-size:0.6rem;width:16px">◆</span><span>Impeccable</span><span style="color:var(--text-dim);font-size:0.55rem;margin-left:auto">23 Cmd</span></div>
+      <div class="skill-row skill-new"><span style="color:var(--amber);font-family:'Mono',monospace;font-size:0.6rem;width:16px">◆</span><span>Taste-skill</span><span style="color:var(--text-dim);font-size:0.55rem;margin-left:auto">12 Styles</span></div>
+      <div class="skill-row skill-new"><span style="color:var(--amber);font-family:'Mono',monospace;font-size:0.6rem;width:16px">◆</span><span>awesome-design-md</span><span style="color:var(--text-dim);font-size:0.55rem;margin-left:auto">50+ Specs</span></div>
+      <div class="skill-row" style="opacity:0.4"><span style="color:var(--text-dim);font-family:'Mono',monospace;font-size:0.6rem;width:16px">○</span><span>React Best Practices</span><span style="color:var(--text-dim);font-size:0.55rem;margin-left:auto">STANDBY</span></div>
     </div>
   </div>
-
   <div class="card">
-    <div class="card-header"><h3>天团自建模块</h3><span class="icon">⚙️</span></div>
-    <div style="font-size:0.75rem;display:flex;flex-direction:column;gap:0.4rem">
-      <div style="display:flex;justify-content:space-between;padding:0.4rem 0.6rem;background:var(--surface2);border-radius:4px"><span>🔧 4 引擎</span><span style="color:var(--text-dim)">记忆增强 · 记忆运维 · 质量引擎 · 审查引擎</span></div>
-      <div style="display:flex;justify-content:space-between;padding:0.4rem 0.6rem;background:var(--surface2);border-radius:4px"><span>🪝 4 Hook</span><span style="color:var(--text-dim)">SessionStart · PreToolUse · PostToolUse · Stop</span></div>
-      <div style="display:flex;justify-content:space-between;padding:0.4rem 0.6rem;background:var(--surface2);border-radius:4px"><span>🔄 6 管道</span><span style="color:var(--text-dim)">P1-P6 多向知识闭环</span></div>
-      <div style="display:flex;justify-content:space-between;padding:0.4rem 0.6rem;background:var(--surface2);border-radius:4px"><span>📋 5 红线</span><span style="color:var(--text-dim)">审查引擎强制执行规则</span></div>
-      <div style="display:flex;justify-content:space-between;padding:0.4rem 0.6rem;background:var(--surface2);border-radius:4px">        <span>📦 9 层</span><span style="color:var(--text-dim)">记忆体系全栈覆盖</span></div>
-      <div style="display:flex;justify-content:space-between;padding:0.4rem 0.6rem;background:var(--surface2);border-radius:4px"><span>🎨 11 Skill</span><span style="color:var(--text-dim)">Phase 0 四件套 + 7 已加载</span></div>
-      <div style="display:flex;justify-content:space-between;padding:0.4rem 0.6rem;background:var(--surface2);border-radius:4px"><span>📊 黄金三角</span><span style="color:var(--text-dim)">Grafana · ECharts GL · ThingJS</span></div>
-      <div style="display:flex;justify-content:space-between;padding:0.4rem 0.6rem;background:var(--surface2);border-radius:4px"><span>🐍 16 文件</span><span style="color:var(--text-dim)">核心Python模块 · ~5000行代码</span></div>
+    <div class="card-header"><h3>MODULE.COUNT</h3><span class="icon">⊡</span></div>
+    <div style="display:flex;flex-direction:column;gap:0.35rem;font-size:0.68rem">
+      <div class="pipe-row"><span style="font-family:'Mono',monospace;color:var(--cyan)">04</span><span style="flex:1;padding-left:0.5rem">Engines</span><span style="color:var(--text-dim);font-size:0.6rem">Memory · Ops · Quality · Review</span></div>
+      <div class="pipe-row"><span style="font-family:'Mono',monospace;color:var(--cyan)">04</span><span style="flex:1;padding-left:0.5rem">Hooks</span><span style="color:var(--text-dim);font-size:0.6rem">Start · Pre · Post · Stop</span></div>
+      <div class="pipe-row"><span style="font-family:'Mono',monospace;color:var(--cyan)">06</span><span style="flex:1;padding-left:0.5rem">Pipelines</span><span style="color:var(--text-dim);font-size:0.6rem">P1-P6 Knowledge Loop</span></div>
+      <div class="pipe-row"><span style="font-family:'Mono',monospace;color:var(--cyan)">05</span><span style="flex:1;padding-left:0.5rem">Red Lines</span><span style="color:var(--text-dim);font-size:0.6rem">Review Enforcement</span></div>
+      <div class="pipe-row"><span style="font-family:'Mono',monospace;color:var(--amber)">11</span><span style="flex:1;padding-left:0.5rem">Skills</span><span style="color:var(--text-dim);font-size:0.6rem">Phase 0 + 7 Active</span></div>
+      <div class="pipe-row"><span style="font-family:'Mono',monospace;color:var(--amber)">03</span><span style="flex:1;padding-left:0.5rem">Golden Triangle</span><span style="color:var(--text-dim);font-size:0.6rem">Grafana · ECharts · ThingJS</span></div>
     </div>
   </div>
 </div>
 
 <footer class="footer">
-  <p>天团记忆中枢 v3.0 &copy; 2026-05-12 | <code>~/.codebuddy/hermes/tiantuan_dashboard.html</code></p>
-  <p style="margin-top:0.25rem">Hindsight <span style="color:var(--accent2)">BenyAI Bank</span> | Obsidian <span style="color:var(--accent2)">地面真相</span> | GitHub <span style="color:var(--accent2)">hermes</span> | Open Notebook <span style="color:var(--accent2)">:5055</span></p>
+  <span>TIANTUAN MEMORY COMMAND CENTER</span> · v3.0 · 2026-05-12 ·
+  <span>HINDSIGHT</span> BenyAI Bank ·
+  <span>OBSIDIAN</span> Ground Truth ·
+  <span>GITHUB</span> hermes ·
+  <span>OPEN NB</span> :5055 ·
+  <span>GRAFANA</span> :3000
 </footer>
 </div>
-<script>
-setTimeout(() => location.reload(), 60000);
-document.addEventListener('DOMContentLoaded', () => {
-  document.querySelectorAll('.agent-fill').forEach((el,i) => { el.style.transitionDelay = `${i*0.1}s`; });
-});
-</script>
+<script>setTimeout(()=>location.reload(),120000)</script>
 </body>
 </html>
