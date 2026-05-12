@@ -53,6 +53,7 @@ RED_LINES = {
     },
     "review_after_each_task": {
         "rule": "子任务完成后必须审查 (不仅是Beny指令)",
+        "violation": "不审查直接继续 = 问题累积到后期更难修复",
         "threshold": "代码≥20行或新文件 → 自动触发审查",
         "source": "天团升级 (借鉴 Superpowers)",
     },
