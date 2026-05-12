@@ -185,16 +185,16 @@ body::after {
     </div>
   </div>
   <div class="status-row">
-    <div class="status-badge"><div class="status-dot warn"></div><span>SYS: DEGRADED</span></div>
-    <div class="status-badge"><div class="status-dot"></div><span>P1-P2: ONLINE</span></div>
-    <div class="score-badge">SCORE <span>87</span>/100</div>
+    <div class="status-badge"><div class="status-dot warn"></div><span>系统降级 · DEGRADED</span></div>
+    <div class="status-badge"><div class="status-dot"></div><span>P1-P2 在线 · ONLINE</span></div>
+    <div class="score-badge">系统健康 <span>87</span>/100</div>
   </div>
 </header>
 
 <!-- Row 1: Health + Stats + Layers -->
 <div class="grid grid-3" style="margin-bottom:1rem">
   <div class="card" style="text-align:center">
-    <div class="card-header"><h3>SYS.HEALTH</h3><span class="icon">◉</span></div>
+    <div class="card-header"><h3>系统健康 · HEALTH</h3><span class="icon">◉</span></div>
     <div class="gauge-wrap">
       <svg width="100" height="100" viewBox="0 0 100 100">
         <circle cx="50" cy="50" r="42" fill="none" stroke="var(--surface2)" stroke-width="5"/>
@@ -205,7 +205,7 @@ body::after {
     </div>
   </div>
   <div class="card">
-    <div class="card-header"><h3>CORE.METRICS</h3><span class="icon">▣</span></div>
+    <div class="card-header"><h3>核心指标 · METRICS</h3><span class="icon">▣</span></div>
     <div class="stat-grid">
       <div class="stat-item"><div class="stat-value">163</div><div class="stat-label">MEMORIES</div></div>
       <div class="stat-item"><div class="stat-value">7</div><div class="stat-label">AGENTS</div></div>
@@ -214,7 +214,7 @@ body::after {
     </div>
   </div>
   <div class="card">
-    <div class="card-header"><h3>MEM.LAYERS [9]</h3><span class="icon">⊞</span></div>
+    <div class="card-header"><h3>记忆体系 [9层] · LAYERS</h3><span class="icon">⊞</span></div>
     <div class="layers">
       <div class="layer-row"><span class="layer-num">1</span>CodeBuddy Native<span class="layer-status active">14</span></div>
       <div class="layer-row"><span class="layer-num">2</span>Hindsight Cloud<span class="layer-status active">163</span></div>
@@ -232,7 +232,7 @@ body::after {
 <!-- Row 2: Architecture + Pipelines -->
 <div class="grid grid-2-3" style="margin-bottom:1rem">
   <div class="card">
-    <div class="card-header"><h3>ARCH.TRI-LAYER v3.0</h3><span class="icon">◈</span></div>
+    <div class="card-header"><h3>三层架构 v3.0 · ARCH</h3><span class="icon">◈</span></div>
     <div class="arch-row">
       <div class="arch-box l1"><h4 style="color:var(--cyan)">[INPUT]</h4><div style="color:var(--cyan);font-family:'Mono',monospace;font-size:0.9rem;margin:0.2rem 0;font-weight:700">Open NB</div><div style="color:var(--text-dim);font-size:0.55rem">Docker:5055</div></div>
       <div class="arch-box l2"><h4 style="color:var(--cyan)">[DECIDE]</h4><div style="color:var(--cyan);font-family:'Mono',monospace;font-size:0.9rem;margin:0.2rem 0;font-weight:700">Hindsight</div><div style="color:var(--text-dim);font-size:0.55rem">BenyAI Bank</div></div>
@@ -246,7 +246,7 @@ body::after {
     </div>
   </div>
   <div class="card">
-    <div class="card-header"><h3>PIPE.STATUS [P1-P6]</h3><span class="icon">⇄</span></div>
+    <div class="card-header"><h3>知识管道 · PIPELINE [P1-P6]</h3><span class="icon">⇄</span></div>
     <div style="display:flex;flex-direction:column;gap:0.3rem">
       <div class="pipe-row"><span class="pipe-tag in">P1</span><span class="pipe-arrow">→</span><span class="pipe-desc">Hindsight → Task</span><span style="font-family:'Mono',monospace;font-size:0.6rem;color:var(--cyan)">ONLINE</span></div>
       <div class="pipe-row"><span class="pipe-tag in">P2</span><span class="pipe-arrow">→</span><span class="pipe-desc">Obsidian → Task</span><span style="font-family:'Mono',monospace;font-size:0.6rem;color:var(--cyan)">ONLINE</span></div>
@@ -261,7 +261,7 @@ body::after {
 <!-- Row 3: Agent + Quality -->
 <div class="grid grid-2" style="margin-bottom:1rem">
   <div class="card">
-    <div class="card-header"><h3>AGENT.DISTRIBUTION</h3><span class="icon">◫</span></div>
+    <div class="card-header"><h3>Agent 分布 · AGENTS</h3><span class="icon">◫</span></div>
     <div class="agent-bar">
       <div class="agent-row"><span class="agent-name">Hermes</span><div class="agent-progress"><div class="agent-fill" style="width:100%;background:var(--cyan)"></div></div><span class="agent-count">35</span></div>
       <div class="agent-row"><span class="agent-name">Beny</span><div class="agent-progress"><div class="agent-fill" style="width:37%;background:rgba(0,212,170,0.6)"></div></div><span class="agent-count">13</span></div>
@@ -271,7 +271,7 @@ body::after {
     </div>
   </div>
   <div class="card">
-    <div class="card-header"><h3>QUALITY.DIST</h3><span class="icon">◆</span></div>
+    <div class="card-header"><h3>质量分布 · QUALITY</h3><span class="icon">◆</span></div>
     <div class="quality-bars">
       <div class="quality-bar s" style="height:0%"><span>0</span></div>
       <div class="quality-bar a" style="height:8%"><span>2</span></div>
@@ -288,7 +288,7 @@ body::after {
 <!-- Row 4: Pending + Timeline -->
 <div class="grid grid-2-3" style="margin-bottom:1rem">
   <div class="card">
-    <div class="card-header"><h3>MISSION.SPRINT → 100</h3><span class="icon">◎</span></div>
+    <div class="card-header"><h3>冲刺任务 · SPRINT →100</h3><span class="icon">◎</span></div>
     <div style="display:flex;flex-direction:column;gap:0.4rem">
       <div class="pending-item p0">
         <span class="pending-tag" style="color:var(--danger)">P0</span>
@@ -313,7 +313,7 @@ body::after {
     </div>
   </div>
   <div class="card">
-    <div class="card-header"><h3>EVENT.LOG</h3><span class="icon">◷</span></div>
+    <div class="card-header"><h3>事件日志 · TIMELINE</h3><span class="icon">◷</span></div>
     <div class="timeline">
       <div class="timeline-item severity-new"><span class="timeline-date">05-12</span><span>黄金三角 — Grafana+ECharts+ThingJS 技术选型</span></div>
       <div class="timeline-item severity-new"><span class="timeline-date">05-12</span><span>Phase 0 前端四件套 — 11 Skills 全部就位</span></div>
@@ -329,7 +329,7 @@ body::after {
 <!-- Row 5: Skills + Modules -->
 <div class="grid grid-2" style="margin-bottom:1rem">
   <div class="card">
-    <div class="card-header"><h3>SKILL.REGISTRY [11]</h3><span class="icon">◉</span></div>
+    <div class="card-header"><h3>技能清单 [11] · SKILLS</h3><span class="icon">◉</span></div>
     <div style="display:flex;flex-direction:column;gap:0.15rem">
       <div class="skill-row"><span style="color:var(--cyan);font-family:'Mono',monospace;font-size:0.6rem;width:16px">●</span><span>requesting-code-review</span><span style="color:var(--text-dim);font-size:0.55rem;margin-left:auto">Superpowers</span></div>
       <div class="skill-row"><span style="color:var(--cyan);font-family:'Mono',monospace;font-size:0.6rem;width:16px">●</span><span>claude-obsidian</span><span style="color:var(--text-dim);font-size:0.55rem;margin-left:auto">@OB Smart Lib</span></div>
@@ -345,7 +345,7 @@ body::after {
     </div>
   </div>
   <div class="card">
-    <div class="card-header"><h3>MODULE.COUNT</h3><span class="icon">⊡</span></div>
+    <div class="card-header"><h3>模块统计 · MODULES</h3><span class="icon">⊡</span></div>
     <div style="display:flex;flex-direction:column;gap:0.35rem;font-size:0.68rem">
       <div class="pipe-row"><span style="font-family:'Mono',monospace;color:var(--cyan)">04</span><span style="flex:1;padding-left:0.5rem">Engines</span><span style="color:var(--text-dim);font-size:0.6rem">Memory · Ops · Quality · Review</span></div>
       <div class="pipe-row"><span style="font-family:'Mono',monospace;color:var(--cyan)">04</span><span style="flex:1;padding-left:0.5rem">Hooks</span><span style="color:var(--text-dim);font-size:0.6rem">Start · Pre · Post · Stop</span></div>
