@@ -49,7 +49,8 @@ body::before {
 .grid { display:grid; gap:1.5rem; }
 .grid-2 { grid-template-columns:repeat(2,1fr); }
 .grid-3 { grid-template-columns:repeat(3,1fr); }
-@media(max-width:900px){ .grid-2,.grid-3{grid-template-columns:1fr} }
+.grid-2-3 { grid-template-columns:2fr 3fr; }
+@media(max-width:900px){ .grid-2,.grid-3,.grid-2-3{grid-template-columns:1fr} }
 .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.5rem; transition:border-color 0.3s,transform 0.2s; }
 .card:hover { border-color:var(--accent); transform:translateY(-2px); }
 .card-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem; }
@@ -273,14 +274,14 @@ body::before {
   </div>
 </div>
 
-<!-- Row 4: Timeline + Skills -->
-<div class="grid grid-2">
+<!-- Row 4: Timeline + Pending Items + Skills -->
+<div class="grid grid-2-3" style="margin-bottom:1.5rem">
   <div class="card">
     <div class="card-header"><h3>最近决策 & 事件</h3><span class="icon">⏱️</span></div>
     <div class="timeline">
       <div class="timeline-item severity-new">
         <span class="timeline-date">05-12</span>
-        <span class="timeline-content">知识多向管道 v3.0 — P1-P6六管道打通 + Open Notebook部署</span>
+        <span class="timeline-content">知识多向管道 v3.0 — P1-P6六管道打通 + Open Notebook就绪</span>
       </div>
       <div class="timeline-item severity-new">
         <span class="timeline-date">05-12</span>
@@ -296,7 +297,7 @@ body::before {
       </div>
       <div class="timeline-item">
         <span class="timeline-date">05-12</span>
-        <span class="timeline-content">执行纪律 v2.1 — 4 Hooks × 6 Rules 自动化强制执行</span>
+        <span class="timeline-content">执行纪律 v2.1 — 4 Hooks x 6 Rules 自动化强制执行</span>
       </div>
       <div class="timeline-item">
         <span class="timeline-date">05-12</span>
@@ -306,53 +307,70 @@ body::before {
         <span class="timeline-date">05-09</span>
         <span class="timeline-content">Beny终审 HYD V1.0 开发准则 — 8条核心决策通过</span>
       </div>
-      <div class="timeline-item severity-high">
-        <span class="timeline-date">05-07</span>
-        <span class="timeline-content">Hindsight v3.0 博导权限绑定 — HermesAgent 唯一写入</span>
-      </div>
     </div>
   </div>
 
   <div class="card">
-    <div class="card-header"><h3>已加载技能 & 待机</h3><span class="icon">🧰</span></div>
-    <div class="pipeline-flow">
-      <div class="pipe-row">
-        <span class="pipe-tag in">✅</span>
-        <span class="pipe-desc">requesting-code-review (Superpowers)</span>
+    <div class="card-header"><h3>后续完善事项 — 冲刺100分</h3><span class="icon">🎯</span></div>
+    <div style="display:flex;flex-direction:column;gap:0.5rem;font-size:0.75rem">
+      <!-- Item 1: Beny Action -->
+      <div style="display:flex;align-items:center;gap:0.6rem;padding:0.6rem 0.7rem;background:rgba(231,76,94,0.08);border-radius:6px;border-left:3px solid var(--danger)">
+        <span style="font-weight:700;color:var(--danger);min-width:28px">🔴 P0</span>
+        <span style="flex:1"><b>启动 Open Notebook</b><br><span style="color:var(--text-dim);font-size:0.7rem">开VPN → cd E:\BenyHYD\open-notebook → docker compose up -d</span></span>
+        <span style="color:var(--accent2);font-weight:700;font-size:0.8rem;white-space:nowrap">+5分 →92</span>
       </div>
-      <div class="pipe-row">
-        <span class="pipe-tag in">✅</span>
-        <span class="pipe-desc">claude-obsidian-skill (@OB增强)</span>
+      <!-- Item 2: Beny Action -->
+      <div style="display:flex;align-items:center;gap:0.6rem;padding:0.6rem 0.7rem;background:rgba(244,167,66,0.08);border-radius:6px;border-left:3px solid var(--warn)">
+        <span style="font-weight:700;color:var(--warn);min-width:28px">🟡 P1</span>
+        <span style="flex:1"><b>GitHub Token 认证</b><br><span style="color:var(--text-dim);font-size:0.7rem">Settings → Developer Settings → PAT → 填入 hermes repo</span></span>
+        <span style="color:var(--accent2);font-weight:700;font-size:0.8rem;white-space:nowrap">+2→94</span>
       </div>
-      <div class="pipe-row">
-        <span class="pipe-tag in">✅</span>
-        <span class="pipe-desc">mcp-builder (Anthropic官方)</span>
+      <!-- Item 3: Auto -->
+      <div style="display:flex;align-items:center;gap:0.6rem;padding:0.6rem 0.7rem;background:rgba(46,204,113,0.06);border-radius:6px;border-left:3px solid var(--success)">
+        <span style="font-weight:700;color:var(--success);min-width:28px">🟢 自动</span>
+        <span style="flex:1"><b>Hook 系统实测生效</b><br><span style="color:var(--text-dim);font-size:0.7rem">下次 CodeBuddy 会话启动 → 4个Hook自动触发</span></span>
+        <span style="color:var(--accent2);font-weight:700;font-size:0.8rem;white-space:nowrap">+3→95</span>
       </div>
-      <div class="pipe-row">
-        <span class="pipe-tag in">✅</span>
-        <span class="pipe-desc">obsidian-agent (@OB 基础)</span>
-      </div>
-      <div class="pipe-row">
-        <span class="pipe-tag in">✅</span>
-        <span class="pipe-desc">frontend-design (仪表盘)</span>
-      </div>
-      <div class="pipe-row">
-        <span class="pipe-tag in">✅</span>
-        <span class="pipe-desc">planning-with-files-zh</span>
-      </div>
-      <div class="pipe-row" style="opacity:0.5">
-        <span class="pipe-tag wait">⏸</span>
-        <span class="pipe-desc">React Best Practices (Vercel) — 待React项目</span>
+      <!-- Item 4: Auto -->
+      <div style="display:flex;align-items:center;gap:0.6rem;padding:0.6rem 0.7rem;background:rgba(46,204,113,0.06);border-radius:6px;border-left:3px solid var(--success)">
+        <span style="font-weight:700;color:var(--success);min-width:28px">🟢 自动</span>
+        <span style="flex:1"><b>记忆质量提升 Experience 比率</b><br><span style="color:var(--text-dim);font-size:0.7rem">HermesAgent 自动反思 + 多轮会话积累 → 持续上升</span></span>
+        <span style="color:var(--accent2);font-weight:700;font-size:0.8rem;white-space:nowrap">+3→100</span>
       </div>
     </div>
-    <div style="margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid var(--border)">
-      <div style="font-size:0.7rem;color:var(--text-dim);margin-bottom:0.3rem">🟢 可用模块</div>
-      <div class="stat-grid">
-        <div class="stat-item"><div class="stat-value">4</div><div class="stat-label">引擎</div></div>
-        <div class="stat-item"><div class="stat-value">4</div><div class="stat-label">Hook</div></div>
-        <div class="stat-item"><div class="stat-value">6</div><div class="stat-label">管道</div></div>
-        <div class="stat-item"><div class="stat-value">7</div><div class="stat-label">Skill</div></div>
-      </div>
+    <div style="margin-top:0.6rem;padding-top:0.6rem;border-top:1px solid var(--border);display:flex;gap:0.5rem;font-size:0.7rem">
+      <span style="color:var(--danger)">🔴 需Beny</span>
+      <span style="color:var(--warn)">🟡 需Beny</span>
+      <span style="color:var(--success)">🟢 自动完成</span>
+      <span style="color:var(--text-dim);margin-left:auto">当前87 → 目标100</span>
+    </div>
+  </div>
+</div>
+
+<!-- Row 5: Skills + Module Stats -->
+<div class="grid grid-2">
+  <div class="card">
+    <div class="card-header"><h3>已加载技能 & 待机</h3><span class="icon">🧰</span></div>
+    <div class="pipeline-flow">
+      <div class="pipe-row"><span class="pipe-tag in">✅</span><span class="pipe-desc">requesting-code-review (Superpowers 138K⭐)</span></div>
+      <div class="pipe-row"><span class="pipe-tag in">✅</span><span class="pipe-desc">claude-obsidian-skill (@OB Smart Librarian)</span></div>
+      <div class="pipe-row"><span class="pipe-tag in">✅</span><span class="pipe-desc">mcp-builder (Anthropic 官方 131K⭐)</span></div>
+      <div class="pipe-row"><span class="pipe-tag in">✅</span><span class="pipe-desc">obsidian-agent (@OB 基础能力)</span></div>
+      <div class="pipe-row"><span class="pipe-tag in">✅</span><span class="pipe-desc">frontend-design (仪表盘 + UI)</span></div>
+      <div class="pipe-row"><span class="pipe-tag in">✅</span><span class="pipe-desc">planning-with-files-zh (文件规划)</span></div>
+      <div class="pipe-row" style="opacity:0.5"><span class="pipe-tag wait">⏸</span><span class="pipe-desc">React Best Practices (Vercel) — 待React项目</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h3>天团自建模块</h3><span class="icon">⚙️</span></div>
+    <div style="font-size:0.75rem;display:flex;flex-direction:column;gap:0.4rem">
+      <div style="display:flex;justify-content:space-between;padding:0.4rem 0.6rem;background:var(--surface2);border-radius:4px"><span>🔧 4 引擎</span><span style="color:var(--text-dim)">记忆增强 · 记忆运维 · 质量引擎 · 审查引擎</span></div>
+      <div style="display:flex;justify-content:space-between;padding:0.4rem 0.6rem;background:var(--surface2);border-radius:4px"><span>🪝 4 Hook</span><span style="color:var(--text-dim)">SessionStart · PreToolUse · PostToolUse · Stop</span></div>
+      <div style="display:flex;justify-content:space-between;padding:0.4rem 0.6rem;background:var(--surface2);border-radius:4px"><span>🔄 6 管道</span><span style="color:var(--text-dim)">P1-P6 多向知识闭环</span></div>
+      <div style="display:flex;justify-content:space-between;padding:0.4rem 0.6rem;background:var(--surface2);border-radius:4px"><span>📋 5 红线</span><span style="color:var(--text-dim)">审查引擎强制执行规则</span></div>
+      <div style="display:flex;justify-content:space-between;padding:0.4rem 0.6rem;background:var(--surface2);border-radius:4px"><span>📦 9 层</span><span style="color:var(--text-dim)">记忆体系全栈覆盖</span></div>
+      <div style="display:flex;justify-content:space-between;padding:0.4rem 0.6rem;background:var(--surface2);border-radius:4px"><span>🐍 16 文件</span><span style="color:var(--text-dim)">核心Python模块 · ~5000行代码</span></div>
     </div>
   </div>
 </div>
