@@ -70,7 +70,7 @@ SKILL_NAMES = [
     "requesting-code-review", "obsidian-claude-code", "mcp-builder",
     "obsidian-agent", "frontend-design", "planning-with-files-zh",
     "ui-ux-pro-max", "impeccable", "taste-skill", "awesome-design-md",
-    "brainstorming",
+    "cli-anything", "21st-magic", "brainstorming",
 ]
 
 # Agent 上下文
@@ -167,7 +167,7 @@ def pack(output_path: str = None):
         date = datetime.now().strftime("%Y%m%d")
         obsidian_base = Path("E:/Obsidian/天团知识库/天团")
         obsidian_base.mkdir(parents=True, exist_ok=True)
-        output_path = str(obsidian_base / f"TIANTUAN_REBIRTH_{date}.zip")
+        output_path = str(obsidian_base / "天团满配重生包.zip")
 
     print(f"[打包] 生成 {output_path}")
 
