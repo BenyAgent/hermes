@@ -70,7 +70,7 @@ SKILL_NAMES = [
     "requesting-code-review", "obsidian-claude-code", "mcp-builder",
     "obsidian-agent", "frontend-design", "planning-with-files-zh",
     "ui-ux-pro-max", "impeccable", "taste-skill", "awesome-design-md",
-    "cli-anything", "21st-magic", "brainstorming",
+    "cli-anything", "21st-magic", "vision-analysis", "brainstorming",
 ]
 
 # Agent 上下文
