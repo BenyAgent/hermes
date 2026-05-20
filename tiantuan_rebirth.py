@@ -167,15 +167,36 @@ def verify():
     return score
 
 
-def pack(output_path: str = None):
-    """打包重生包为 ZIP"""
-    if output_path is None:
-        date = datetime.now().strftime("%Y%m%d")
-        obsidian_base = Path("E:/Obsidian/天团知识库/天团")
-        obsidian_base.mkdir(parents=True, exist_ok=True)
-        output_path = str(obsidian_base / "天团满配重生包.zip")
+SURVIVAL_DIR = Path("E:/天团重生包")
 
-    print(f"[打包] 生成 {output_path}")
+def pack(output_path: str = None):
+    """打包重生包为 ZIP — 双输出: Obsidian归档 + E:\天团重生包\独立生存"""
+    date = datetime.now().strftime("%Y%m%d")
+    
+    # 1. Obsidian 地面基地归档
+    obsidian_base = Path("E:/Obsidian/天团知识库/天团")
+    obsidian_base.mkdir(parents=True, exist_ok=True)
+    
+    # 2. 独立生存目录
+    SURVIVAL_DIR.mkdir(parents=True, exist_ok=True)
+    
+    paths = [
+        str(obsidian_base / "天团满配重生包.zip"),
+        str(SURVIVAL_DIR / f"天团满配重生包_{date}.zip"),
+    ]
+    
+    for p in paths:
+        _do_pack(p)
+    
+    # 3. 清理 E:\天团重生包\ 保留最近 5 个版本
+    keep = 5
+    files = sorted(SURVIVAL_DIR.glob("天团满配重生包_*.zip"), key=lambda f: f.stat().st_mtime, reverse=True)
+    for old in files[keep:]:
+        old.unlink()
+        print(f"[清理] 旧版 {old.name}")
+
+def _do_pack(output_path: str):
+    print(f"[打包] {output_path}")
 
     with zipfile.ZipFile(output_path, 'w', zipfile.ZIP_DEFLATED) as zf:
         count = 0
