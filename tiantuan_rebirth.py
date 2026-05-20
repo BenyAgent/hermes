@@ -50,8 +50,14 @@ REBIRTH_FILES = {
     "hermes/approval_gate.py": HERMES_DIR / "approval_gate.py",
     # 仪表盘
     "hermes/tiantuan_dashboard.html": HERMES_DIR / "tiantuan_dashboard.html",
-    # 重生总纲
+    # 重生总纲 + 宪章
     "hermes/TIANTUAN_REBIRTH.md": HERMES_DIR / "TIANTUAN_REBIRTH.md",
+    "hermes/TIANTUAN_CHARTER.md": HERMES_DIR / "TIANTUAN_CHARTER.md",
+    "hermes/browser_config.md": HERMES_DIR / "browser_config.md",
+    # 全真拟人浏览器引擎
+    "hermes/tiantuan_browser.py": HERMES_DIR / "tiantuan_browser.py",
+    # @Blu Agent 定义
+    "hermes/TIANTUAN_Blu/SKILL.md": HERMES_DIR / "TIANTUAN_Blu" / "SKILL.md",
     # Hooks (4个)
     "hooks/tiantuan_session_start.py": HOOKS_DIR / "tiantuan_session_start.py",
     "hooks/tiantuan_pre_tool.py": HOOKS_DIR / "tiantuan_pre_tool.py",
@@ -70,7 +76,7 @@ SKILL_NAMES = [
     "requesting-code-review", "obsidian-claude-code", "mcp-builder",
     "obsidian-agent", "frontend-design", "planning-with-files-zh",
     "ui-ux-pro-max", "impeccable", "taste-skill", "awesome-design-md",
-    "cli-anything", "21st-magic", "vision-analysis", "brainstorming",
+    "cli-anything", "21st-magic", "vision-analysis", "cloakbrowser", "brainstorming",
 ]
 
 # Agent 上下文
