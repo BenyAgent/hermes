@@ -67,8 +67,8 @@ REBIRTH_FILES = {
     "settings.json": HOME / ".codebuddy" / "settings.json",
     "models.json": HOME / ".codebuddy" / "models.json",
     # Docker
-    "docker/docker-compose.yml": Path("E:/BenyHYD/open-notebook/docker-compose.yml"),
-    "docker/.env": Path("E:/BenyHYD/open-notebook/.env"),
+    "docker/docker-compose.yml": HOME / ".codebuddy" / "open-notebook" / "docker-compose.yml",
+    "docker/.env": HOME / ".codebuddy" / "open-notebook" / ".env",
 }
 
 # Skills (动态)
@@ -80,14 +80,16 @@ SKILL_NAMES = [
 ]
 
 # Agent 上下文
+CTX = Path(os.path.expanduser("~/.codebuddy/contexts"))
 AGENT_CONTEXTS = {
-    "contexts/.hyd_context.md": Path("E:/BenyHYD/.hyd_context.md"),
-    "contexts/.glo_context.md": Path("E:/BenyHYD/.glo_context.md"),
-    "contexts/.ct_context.md": Path("E:/BenyHYD/.ct_context.md"),
-    "contexts/.wm_context.md": Path("E:/BenyHYD/.wm_context.md"),
-    "contexts/.code_context.md": Path("E:/BenyHYD/.code_context.md"),
-    "contexts/.hermes_context.md": Path("E:/BenyHYD/.hermes_context.md"),
-    "contexts/.obsidian_context.md": Path("E:/BenyHYD/.obsidian_context.md"),
+    "contexts/.hyd_context.md": CTX / ".hyd_context.md",
+    "contexts/.glo_context.md": CTX / ".glo_context.md",
+    "contexts/.ct_context.md": CTX / ".ct_context.md",
+    "contexts/.wm_context.md": CTX / ".wm_context.md",
+    "contexts/.code_context.md": CTX / ".code_context.md",
+    "contexts/.hermes_context.md": CTX / ".hermes_context.md",
+    "contexts/.obsidian_context.md": CTX / ".obsidian_context.md",
+    "contexts/.blu_context.md": CTX / ".blu_context.md",
 }
 
 # 天团协议
